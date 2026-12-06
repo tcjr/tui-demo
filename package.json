@@ -1,0 +1,35 @@
+{
+  "name": "tui-demo",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.4.0"
+  },
+  "scripts": {
+    "start": "node --experimental-ffi --import opentui-ember/node-loader src/index.gts",
+    "typecheck": "ember-tsc --noEmit",
+    "test": "node --experimental-ffi --import opentui-ember/node-loader --test test/counter.test.gts",
+    "format": "prettier --write .",
+    "lint:format": "prettier --check ."
+  },
+  "dependencies": {
+    "@glimmer/component": "^2.2.1",
+    "@opentui/core": "^0.9.13",
+    "ember-source": "^7.4.2",
+    "opentui-ember": "file:../../open-source/opentui-ember"
+  },
+  "dependenciesMeta": {
+    "opentui-ember": {
+      "injected": true
+    }
+  },
+  "devDependencies": {
+    "@glint/ember-tsc": "^1.14.4",
+    "@glint/template": "^1.11.1",
+    "@types/node": "^24.0.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-ember-template-tag": "^2.1.8",
+    "typescript": "^5"
+  }
+}
