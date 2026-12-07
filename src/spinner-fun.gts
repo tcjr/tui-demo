@@ -4,60 +4,37 @@ import { Box, ScrollBox, Text } from 'opentui-ember';
 import Spinner from './spinner.gts';
 import DebugOverlay from './debug-overlay.gts';
 
+/**
+ * Generates "split" spinner frames: the trailing spaces travel leftward
+ * through the word one letter at a time, then the animation plays in reverse.
+ *
+ *   createSplitFrames('Loading   ') // ['Loading   ', 'Loadin g  ', ...]
+ */
+export function createSplitFrames(text: string): string[] {
+  const word = text.trimEnd();
+  const gap = text.length - word.length;
+  const forward = [text];
+
+  for (let i = word.length - 1; i >= 0; i--) {
+    const before = word.slice(0, i);
+    const letter = word[i];
+    const after = word.slice(i + 1);
+    for (let k = 1; k <= gap; k++) {
+      forward.push(
+        before + ' '.repeat(k) + letter + ' '.repeat(gap - k) + after,
+      );
+    }
+  }
+
+  return [...forward, ...forward.toReversed()];
+}
+
 export default class App extends Component {
   names = Object.keys(spinners) as SpinnerName[];
 
   customs = [
     { name: 'wait', frames: ['wait', 'Wait', 'wAit', 'waIt', 'waiT'] },
-    {
-      name: 'split',
-      frames: [
-        'Loading   ',
-        'Loadin g  ',
-        'Loadin  g ',
-        'Loadin   g',
-        'Loadi n  g',
-        'Loadi  n g',
-        'Loadi   ng',
-        'Load i  ng',
-        'Load  i ng',
-        'Load   ing',
-        'Loa d  ing',
-        'Loa  d ing',
-        'Loa   ding',
-        'Lo a  ding',
-        'Lo  a ding',
-        'Lo   ading',
-        'L o  ading',
-        'L  o ading',
-        'L   oading',
-        ' L  oading',
-        '  L oading',
-        '   Loading',
-        '   Loading',
-        '  L oading',
-        ' L  oading',
-        'L   oading',
-        'L  o ading',
-        'L o  ading',
-        'Lo   ading',
-        'Lo  a ding',
-        'Lo a  ding',
-        'Loa   ding',
-        'Loa  d ing',
-        'Loa d  ing',
-        'Load   ing',
-        'Load  i ng',
-        'Load i  ng',
-        'Loadi   ng',
-        'Loadi  n g',
-        'Loadi n  g',
-        'Loadin   g',
-        'Loadin  g ',
-        'Loadin g  ',
-        'Loading   ',
-      ],
-    },
+    { name: 'split', frames: createSplitFrames('Loading   ') },
   ];
 
   get total() {
