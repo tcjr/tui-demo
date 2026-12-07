@@ -2,12 +2,11 @@ import Component from '@glimmer/component';
 import { cached, tracked } from '@glimmer/tracking';
 import { registerDestructor } from '@ember/destroyable';
 import type Owner from '@ember/owner';
-import { SyntaxStyle, type KeyEvent, type SelectOption } from '@opentui/core';
+import { SyntaxStyle, type KeyEvent } from '@opentui/core';
 import {
   Box,
   Input,
   ScrollBox,
-  Select,
   Span,
   Text,
   on,
@@ -16,7 +15,8 @@ import {
 } from 'opentui-ember';
 import TestDetails from './details.gts';
 import DashboardHeader from './header.gts';
-import { rowLabel } from './format.gts';
+import SelectList from '../components/select-list.gts';
+import { toRow, type Row } from './format.gts';
 import type { RunController } from './runner.gts';
 import type { TestNode, TestStore } from './test-store.gts';
 
@@ -79,12 +79,8 @@ export default class TestDashboard extends Component<DashboardSignature> {
   }
 
   @cached
-  get options(): SelectOption[] {
-    return this.rows.map((node) => ({
-      name: rowLabel(node),
-      description: '',
-      value: node.key,
-    }));
+  get listRows(): Row[] {
+    return this.rows.map(toRow);
   }
 
   get selectedIndex(): number {
@@ -163,21 +159,24 @@ export default class TestDashboard extends Component<DashboardSignature> {
           @width="40%"
           @flexShrink={{0}}
         >
-          <Select
-            @options={{this.options}}
+          <SelectList
+            @items={{this.listRows}}
             @selectedIndex={{this.selectedIndex}}
             @focused={{this.listFocused}}
-            @showDescription={{false}}
-            @showScrollIndicator={{true}}
-            @backgroundColor="transparent"
-            @focusedBackgroundColor="transparent"
-            @textColor="#e2e8f0"
-            @focusedTextColor="#e2e8f0"
-            @selectedBackgroundColor="#334155"
-            @selectedTextColor="#ffffff"
-            @flexGrow={{1}}
             {{on "change" this.handleSelectChange}}
-          />
+            as |row selected|
+          >
+            <Text
+              @paddingLeft={{row.indent}}
+              @wrapMode="none"
+              @truncate={{true}}
+              @fg={{if selected "#ffffff" "#e2e8f0"}}
+            >
+              <Span @fg={{row.color}}>{{row.icon}}</Span>
+              {{row.name}}
+              <Span @fg="#64748b">{{row.duration}}</Span>
+            </Text>
+          </SelectList>
         </Box>
 
         <Box

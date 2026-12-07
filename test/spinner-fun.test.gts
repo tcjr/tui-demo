@@ -9,7 +9,7 @@ test('shows the header and a gallery of spinners', async () => {
   try {
     await setup.renderOnce();
     const frame = setup.captureCharFrame();
-    assert.match(frame, /Spinners \(\d+\)/);
+    assert.match(frame, /Spinxners \(\d+\)/);
     assert.match(frame, /Color:/);
     assert.match(frame, /dots/, 'a named spinner is labelled');
   } finally {
@@ -29,7 +29,7 @@ test('number keys select a color preset', async () => {
     };
 
     // Whatever the starting color, the ▶ marker follows the key pressed.
-    assert.match(await press('3'), /▶\s*3 blue/);
+    assert.match(await press('3'), /▶\s*3x blue/);
 
     const frame = await press('5');
     assert.match(frame, /▶\s*5 cyan/);

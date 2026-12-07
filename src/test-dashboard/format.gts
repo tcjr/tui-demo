@@ -35,14 +35,24 @@ export function displayName(node: TestNode): string {
   return node.kind === 'file' ? displayPath(node.file) : node.name;
 }
 
-/** One line of the test list: indentation, status icon, name and duration. */
-export function rowLabel(node: TestNode): string {
+/** One line of the test list, in pieces so each can be styled. */
+export interface Row {
+  node: TestNode;
+  indent: number;
+  icon: string;
+  color: string;
+  name: string;
+  duration: string;
+}
+
+export function toRow(node: TestNode): Row {
   const duration = formatDuration(node.durationMs);
-  return [
-    '  '.repeat(node.depth),
-    STATUS_ICON[node.status],
-    ' ',
-    displayName(node),
-    duration ? ` (${duration})` : '',
-  ].join('');
+  return {
+    node,
+    indent: node.depth * 2,
+    icon: STATUS_ICON[node.status],
+    color: STATUS_COLOR[node.status],
+    name: displayName(node),
+    duration: duration ? `(${duration})` : '',
+  };
 }
