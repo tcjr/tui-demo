@@ -29,12 +29,35 @@ export function createSplitFrames(text: string): string[] {
   return [...forward, ...forward.toReversed()];
 }
 
+/**
+ * Generates "cappy" spinner frames: the word in lowercase, followed by one
+ * frame per letter with just that letter capitalized.
+ *
+ *   createCappyFrames('wait') // ['wait', 'Wait', 'wAit', 'waIt', 'waiT']
+ */
+export function createCappyFrames(text: string): string[] {
+  const lower = text.toLowerCase();
+  const frames = [lower];
+
+  for (let i = 0; i < lower.length; i++) {
+    frames.push(
+      lower.slice(0, i) + lower[i]!.toUpperCase() + lower.slice(i + 1),
+    );
+  }
+
+  return frames;
+}
+
 export default class App extends Component {
   names = Object.keys(spinners) as SpinnerName[];
 
   customs = [
-    { name: 'wait', frames: ['wait', 'Wait', 'wAit', 'waIt', 'waiT'] },
-    { name: 'split', frames: createSplitFrames('Loading   ') },
+    {
+      name: 'cappy',
+      frames: createCappyFrames('now loading'),
+      interval: 200,
+    },
+    { name: 'split', frames: createSplitFrames('Loading     ') },
   ];
 
   get total() {
@@ -57,7 +80,11 @@ export default class App extends Component {
           {{/each}}
           {{#each this.customs as |custom|}}
             <Box @style={{hash flexDirection="column" width=40 marginBottom=1}}>
-              <Spinner @frames={{custom.frames}} @color="#00ff00" />
+              <Spinner
+                @frames={{custom.frames}}
+                @interval={{custom.interval}}
+                @color="#00ff00"
+              />
               <Text>custom: {{custom.name}}</Text>
             </Box>
           {{/each}}
