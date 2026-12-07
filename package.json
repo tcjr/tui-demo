@@ -16,6 +16,8 @@
   "dependencies": {
     "@glimmer/component": "^2.2.1",
     "@opentui/core": "^0.9.13",
+    "@opentui/qrcode": "^0.9.13",
+    "cli-spinners": "^3.4.0",
     "ember-source": "^7.4.2",
     "opentui-ember": "file:../../open-source/opentui-ember"
   },
