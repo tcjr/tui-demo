@@ -48,6 +48,34 @@ export function createCappyFrames(text: string): string[] {
   return frames;
 }
 
+/**
+ * Generates "cappy fill" spinner frames: starting from lowercase, capitalize
+ * the letters one at a time (keeping earlier ones capitalized) until the whole
+ * word is uppercase, then lowercase them one at a time in the same order.
+ * Characters without case (like spaces) are skipped so no frame repeats.
+ *
+ *   createCappyFillFrames('wait')
+ *   // ['wait', 'Wait', 'WAit', 'WAIt', 'WAIT', 'wAIT', 'waIT', 'waiT']
+ */
+export function createCappyFillFrames(text: string): string[] {
+  const chars = text.toLowerCase().split('');
+  const frames = [chars.join('')];
+
+  for (const toUpper of [true, false]) {
+    for (let i = 0; i < chars.length; i++) {
+      const c = chars[i]!;
+      const next = toUpper ? c.toUpperCase() : c.toLowerCase();
+      if (next === c) continue;
+      chars[i] = next;
+      frames.push(chars.join(''));
+    }
+  }
+
+  // The last frame would be all lowercase again, which is the first frame.
+  if (frames.length > 1) frames.pop();
+  return frames;
+}
+
 export default class App extends Component {
   names = Object.keys(spinners) as SpinnerName[];
 
@@ -56,6 +84,11 @@ export default class App extends Component {
       name: 'cappy',
       frames: createCappyFrames('now loading'),
       interval: 200,
+    },
+    {
+      name: 'cappy fill',
+      frames: createCappyFillFrames('now loading'),
+      interval: 100,
     },
     { name: 'split', frames: createSplitFrames('Loading     ') },
   ];
