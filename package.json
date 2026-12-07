@@ -9,7 +9,8 @@
   "scripts": {
     "start": "node --experimental-ffi --import opentui-ember/node-loader src/index.gts",
     "typecheck": "ember-tsc --noEmit",
-    "test": "node --experimental-ffi --import opentui-ember/node-loader --test test/counter.test.gts",
+    "test": "node --experimental-ffi --import opentui-ember/node-loader --test \"test/*.test.gts\"",
+    "test:watch": "node --watch --experimental-ffi --import opentui-ember/node-loader --test \"test/*.test.gts\"",
     "format": "prettier --write .",
     "lint:format": "prettier --check ."
   },
