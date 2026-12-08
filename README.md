@@ -1,6 +1,6 @@
 # tui-demo
 
-TypeScript terminal UI app using a local build of `opentui-ember` on Node.js 26+.
+TypeScript terminal UI app using [`opentui-ember`](https://www.npmjs.com/package/opentui-ember) on Node.js 26+.
 
 ## Scripts
 
@@ -27,16 +27,14 @@ pnpm demo qr
 
 Use `Ctrl-C` anytime to exit.
 
-
 ## Local development
 
-### Pulling local changes from `opentui-ember`
+### Testing local changes to `opentui-ember`
 
-`opentui-ember` is installed as an injected `file:` dependency so it shares a single `ember-source` instance with this app. After modifying `opentui-ember`:
-
-1. Rebuild `opentui-ember` (`bun run build` in `../../open-source/opentui-ember`).
-2. Sync the updated `dist/` into this app:
+To try unpublished changes, build `opentui-ember` (`bun run build` in `../../open-source/opentui-ember`) and link it:
 
 ```bash
-pnpm install
+pnpm link ../../open-source/opentui-ember
 ```
+
+Run `pnpm install` to go back to the published package.
