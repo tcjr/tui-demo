@@ -166,15 +166,14 @@ export default class TestDashboard extends Component<DashboardSignature> {
             {{on "change" this.handleSelectChange}}
             as |row selected|
           >
+            {{! prettier-ignore }}
             <Text
               @paddingLeft={{row.indent}}
               @wrapMode="none"
               @truncate={{true}}
               @fg={{if selected "#ffffff" "#e2e8f0"}}
             >
-              <Span @fg={{row.color}}>{{row.icon}}</Span>
-              {{row.name}}
-              <Span @fg="#64748b">{{row.duration}}</Span>
+              <Span @fg={{row.color}}>{{row.icon}}</Span> {{row.name}} <Span @fg="#64748b">{{row.duration}}</Span>
             </Text>
           </SelectList>
         </Box>

@@ -14,12 +14,9 @@ export default class ColorPickerDemo extends Component {
   <template>
     <DebugOverlay />
     <Box @style={{hash flexDirection="column" padding=1 gap=1 width="100%"}}>
+      {{! prettier-ignore }}
       <Text>
-        <B>Color Picker</B>
-        <Span @fg="#94a3b8">
-          · ↑↓/jk channel · ←→/hl adjust (Shift for larger steps) · Home/End ·
-          click/drag tracks or swatches
-        </Span>
+        <B>Color Picker</B> <Span @fg="#94a3b8">· ↑↓/jk channel · ←→/hl adjust (Shift for larger steps) · Home/End · click/drag tracks or swatches</Span>
       </Text>
 
       <ColorPicker

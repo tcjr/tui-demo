@@ -75,9 +75,9 @@ export default class App extends Component {
         <Box @style={{hash flexDirection="row" gap=2}}>
           <Text>Color:</Text>
           {{#each this.presets as |preset|}}
+            {{! prettier-ignore }}
             <Text @fg={{preset.hex}}>
-              {{if (this.isCurrent preset.hex) "▶" " "}}{{preset.key}}
-              {{preset.name}}
+              {{if (this.isCurrent preset.hex) "▶" " "}}{{preset.key}} {{preset.name}}
             </Text>
           {{/each}}
         </Box>
