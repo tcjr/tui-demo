@@ -1,9 +1,9 @@
 /**
  * Interactive node:test dashboard.
  *
- *   pnpm test:ui [files or globs…]
+ *   main.gts <files or globs…>
  *
- * With no arguments it runs `src/test/**\/*.test.gts`. Tests run with `run()` from
+ * At least one file or glob is required. Tests run with `run()` from
  * node:test in this process (each file in its own child process), in watch
  * mode, so the dashboard keeps the terminal to itself.
  */
@@ -34,12 +34,15 @@ async function resolveFiles(patterns: string[]): Promise<string[]> {
 }
 
 const args = process.argv.slice(2);
-const files = await resolveFiles(args.length ? args : ['test/**/*.test.gts']);
+if (args.length === 0) {
+  console.error('Usage: main.gts <files or globs…>');
+  process.exit(1);
+}
+
+const files = await resolveFiles(args);
 
 if (files.length === 0) {
-  console.error(
-    `No test files match: ${args.join(' ') || 'test/**/*.test.gts'}`,
-  );
+  console.error(`No test files match: ${args.join(' ')}`);
   process.exit(1);
 }
 

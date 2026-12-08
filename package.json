@@ -10,7 +10,7 @@
     "start": "node --experimental-ffi --import opentui-ember/node-loader src/index.gts",
     "demo": "node --experimental-ffi --import opentui-ember/node-loader src/index.gts",
     "test": "node --experimental-ffi --import opentui-ember/node-loader --test \"test/**/*.test.gts\"",
-    "test:ui": "node --experimental-ffi --import opentui-ember/node-loader src/test-dashboard/main.gts",
+    "test:ui": "node --experimental-ffi --import opentui-ember/node-loader src/test-dashboard/main.gts \"test/**/*.test.gts\"",
     "typecheck": "ember-tsc --noEmit",
     "format": "prettier --write .",
     "lint:format": "prettier --check ."
