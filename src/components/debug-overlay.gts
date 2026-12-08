@@ -1,25 +1,27 @@
-import { service } from '@ember/service';
+import { registerDestructor } from '@ember/destroyable';
+import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
-import { type KeyEvent } from '@opentui/core';
-import { type RendererService } from 'opentui-ember';
+import type { KeyEvent } from '@opentui/core';
+import { useKeyboard, useRenderer } from 'opentui-ember';
 
 export default class DebugOverlay extends Component {
-  @service('opentui-renderer') declare opentui: RendererService;
+  renderer = useRenderer(this);
 
-  setupCommonDemoKeys = () => {
-    // Register this as a global key handler
-    this.opentui.renderer.keyInput.on('keypress', (key: KeyEvent) => {
-      const renderer = this.opentui.renderer;
+  constructor(owner: Owner, args: object) {
+    super(owner, args);
+    useKeyboard(this, (key: KeyEvent) => {
       if (key.name === '`' || key.name === '"') {
-        this.opentui.renderer.console.toggle();
+        this.renderer.console.toggle();
       } else if (key.name === '.') {
-        this.opentui.renderer.toggleDebugOverlay();
+        this.renderer.toggleDebugOverlay();
       }
     });
-  };
+    registerDestructor(this, () => {
+      if (this.renderer.isDestroyed) return;
+      this.renderer.console.hide();
+      this.renderer.configureDebugOverlay({ enabled: false });
+    });
+  }
 
-  <template>
-    {{! No UI }}
-    {{(this.setupCommonDemoKeys)}}
-  </template>
+  <template></template>
 }
