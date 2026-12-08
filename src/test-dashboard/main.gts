@@ -3,7 +3,7 @@
  *
  *   pnpm test:ui [files or globs…]
  *
- * With no arguments it runs `test/**\/*.test.gts`. Tests run with `run()` from
+ * With no arguments it runs `src/test/**\/*.test.gts`. Tests run with `run()` from
  * node:test in this process (each file in its own child process), in watch
  * mode, so the dashboard keeps the terminal to itself.
  */

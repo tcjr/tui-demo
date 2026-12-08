@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { testRender } from 'opentui-ember/test-utils';
-import GradientsDemo from '../src/demos/gradients.gts';
+import GradientsDemo from '../../src/demos/gradients.gts';
 
 test('renders the hero gradient showcase and preset gallery', async () => {
   const setup = await testRender(GradientsDemo, { width: 100, height: 30 });

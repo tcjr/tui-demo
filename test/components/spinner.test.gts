@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ManualClock } from '@opentui/core/testing';
 import { testRender } from 'opentui-ember/test-utils';
-import Spinner from '../src/components/spinner.gts';
+import Spinner from '../../src/components/spinner.gts';
 
 const frames = ['alpha', 'bravo', 'charlie'];
 

@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import test, { describe } from 'node:test';
 import { settled, testRender } from 'opentui-ember/test-utils';
-import TestDashboard from '../src/test-dashboard/dashboard.gts';
-import type { RunController } from '../src/test-dashboard/runner.gts';
+import TestDashboard from '../../src/test-dashboard/dashboard.gts';
+import type { RunController } from '../../src/test-dashboard/runner.gts';
 import {
   TestStore,
   type TestEvent,
-} from '../src/test-dashboard/test-store.gts';
-import { unifiedDiff } from '../src/test-dashboard/unified-diff.gts';
+} from '../../src/test-dashboard/test-store.gts';
+import { unifiedDiff } from '../../src/test-dashboard/unified-diff.gts';
 
 const FILE = resolve('test/math.test.mjs');
 

@@ -5,7 +5,7 @@ import { tracked } from '@glimmer/tracking';
 import { RGBA } from '@opentui/core';
 import { Box, Span, Text, on } from 'opentui-ember';
 import { testRender } from 'opentui-ember/test-utils';
-import SelectList from '../src/components/select-list.gts';
+import SelectList from '../../src/components/select-list.gts';
 
 interface Fruit {
   name: string;

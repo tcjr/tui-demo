@@ -6,7 +6,7 @@ import { testRender } from 'opentui-ember/test-utils';
 import ColorPicker, {
   hexToHsl,
   hslToHex,
-} from '../src/components/color-picker.gts';
+} from '../../src/components/color-picker.gts';
 
 test('hexToHsl and hslToHex round-trip primary and neutral colors', () => {
   assert.deepEqual(hexToHsl('#ff0000'), { h: 0, s: 100, l: 50 });

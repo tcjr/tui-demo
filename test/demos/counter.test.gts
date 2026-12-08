@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { testRender } from 'opentui-ember/test-utils';
-import CounterApp from '../src/demos/counter.gts';
+import CounterApp from '../../src/demos/counter.gts';
 
 test('renders initial count and updates on keyboard input', async () => {
   const setup = await testRender(CounterApp, { width: 48, height: 10 });

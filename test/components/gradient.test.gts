@@ -7,7 +7,7 @@ import { testRender } from 'opentui-ember/test-utils';
 import Gradient, {
   interpolateGradient,
   sampleGradientAt,
-} from '../src/components/gradient.gts';
+} from '../../src/components/gradient.gts';
 
 const RED_TO_BLUE = ['#ff0000', '#0000ff'] as const;
 

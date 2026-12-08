@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { testRender } from 'opentui-ember/test-utils';
-import QrFun from '../src/demos/qr.gts';
+import QrFun from '../../src/demos/qr.gts';
 
 test('renders a QR code with its URL below', async () => {
   const setup = await testRender(QrFun, { width: 80, height: 50 });
