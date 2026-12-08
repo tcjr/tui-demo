@@ -30,7 +30,7 @@ const ANGLES = [
 
 const SWATCH = '█'.repeat(26);
 
-export default class GradientFunDemo extends Component {
+export default class GradientDemo extends Component {
   @tracked presetIndex = GRADIENT_NAMES.indexOf('vice');
   @tracked angleIndex = 0;
   @tracked animated = true;
@@ -82,7 +82,7 @@ export default class GradientFunDemo extends Component {
         @style={{hash flexDirection="column" flexShrink=0 paddingX=1}}
       >
         <Text>
-          <B>Gradient Fun</B>
+          <B>Gradients</B>
           <Span @fg="#94a3b8">
             · framebuffer post-processing across any OpenTUI subtree
           </Span>

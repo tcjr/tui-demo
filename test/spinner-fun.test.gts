@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { testRender } from 'opentui-ember/test-utils';
-import SpinnerFun from '../src/demos/spinner-fun.gts';
+import Spinners from '../src/demos/spinners.gts';
 
 test('shows the header and a gallery of spinners', async () => {
-  const setup = await testRender(SpinnerFun, { width: 120, height: 30 });
+  const setup = await testRender(Spinners, { width: 120, height: 30 });
 
   try {
     await setup.renderOnce();
@@ -18,7 +18,7 @@ test('shows the header and a gallery of spinners', async () => {
 });
 
 test('number keys select a color preset', async () => {
-  const setup = await testRender(SpinnerFun, { width: 120, height: 30 });
+  const setup = await testRender(Spinners, { width: 120, height: 30 });
 
   try {
     const press = async (key: string) => {

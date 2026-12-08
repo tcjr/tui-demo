@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { testRender } from 'opentui-ember/test-utils';
-import GradientFun from '../src/demos/gradient-fun.gts';
+import GradientsDemo from '../src/demos/gradients.gts';
 
 test('renders the hero gradient showcase and preset gallery', async () => {
-  const setup = await testRender(GradientFun, { width: 100, height: 30 });
+  const setup = await testRender(GradientsDemo, { width: 100, height: 30 });
 
   try {
     await setup.renderOnce();
     const frame = setup.captureCharFrame();
-    assert.match(frame, /Gradient Fun/);
+    assert.match(frame, /Gradients/);
     assert.match(frame, /Single <Gradient> Subtree/);
     assert.match(frame, /Built-in Presets \(13\)/);
     assert.match(frame, /▶\s*vice/);
@@ -19,7 +19,7 @@ test('renders the hero gradient showcase and preset gallery', async () => {
 });
 
 test('keyboard controls switch preset, angle, and animation state', async () => {
-  const setup = await testRender(GradientFun, { width: 100, height: 30 });
+  const setup = await testRender(GradientsDemo, { width: 100, height: 30 });
 
   try {
     const press = async (key: string) => {

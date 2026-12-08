@@ -5,7 +5,7 @@ import { QRCodeRenderable } from '@opentui/qrcode';
 // This is how you make a renderable into a component
 const QRCode = createRenderableComponent(QRCodeRenderable);
 
-export default class App extends Component {
+export default class QRDemo extends Component {
   url = 'https://emberjs.com';
 
   <template>

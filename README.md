@@ -22,8 +22,7 @@ Pass a demo name to `pnpm demo` to launch it directly without the dashboard:
 
 ```bash
 pnpm demo counter
-pnpm demo qr-fun
-pnpm demo spinner-fun
+pnpm demo qr
 ```
 
 Use `Ctrl-C` anytime to exit.

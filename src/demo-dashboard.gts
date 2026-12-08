@@ -15,9 +15,9 @@ import {
 import SelectList from './components/select-list.gts';
 import ColorPickerDemo from './demos/color-picker.gts';
 import CounterDemo from './demos/counter.gts';
-import GradientFunDemo from './demos/gradient-fun.gts';
-import QrFunDemo from './demos/qr-fun.gts';
-import SpinnerFunDemo from './demos/spinner-fun.gts';
+import GradientDemo from './demos/gradients.gts';
+import QrDemo from './demos/qr.gts';
+import SpinnerDemo from './demos/spinners.gts';
 
 export interface DemoEntry {
   id: string;
@@ -41,24 +41,24 @@ export const DEMOS: readonly DemoEntry[] = [
     component: CounterDemo,
   },
   {
-    id: 'gradient-fun',
-    name: 'Gradient Fun',
+    id: 'gradient',
+    name: 'Gradient',
     description:
       '2D animated gradients via OpenTUI framebuffer post-processing across ASCII art, borders, text, and spinners.',
-    component: GradientFunDemo,
+    component: GradientDemo,
   },
   {
-    id: 'qr-fun',
-    name: 'QR Fun',
+    id: 'qr',
+    name: 'QR Code',
     description: "Renders a scannable QR code using OpenTUI's QRCodeRenderable",
-    component: QrFunDemo,
+    component: QrDemo,
   },
   {
-    id: 'spinner-fun',
-    name: 'Spinner Fun',
+    id: 'spinner',
+    name: 'Spinners',
     description:
       'Scrollable gallery of cli-spinners & custom animations. Demonstrates building a custom TUI component.',
-    component: SpinnerFunDemo,
+    component: SpinnerDemo,
   },
 ];
 
