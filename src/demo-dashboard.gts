@@ -13,6 +13,7 @@ import {
   useRenderer,
 } from 'opentui-ember';
 import SelectList from './components/select-list.gts';
+import ColorPickerDemo from './demos/color-picker.gts';
 import CounterDemo from './demos/counter.gts';
 import GradientFunDemo from './demos/gradient-fun.gts';
 import QrFunDemo from './demos/qr-fun.gts';
@@ -26,6 +27,13 @@ export interface DemoEntry {
 }
 
 export const DEMOS: readonly DemoEntry[] = [
+  {
+    id: 'color-picker',
+    name: 'Color Picker',
+    description:
+      'Interactive HSL color picker component with gradient tracks, swatches, and keyboard + mouse input.',
+    component: ColorPickerDemo,
+  },
   {
     id: 'counter',
     name: 'Counter',
