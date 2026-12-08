@@ -26,7 +26,11 @@ function assertionError(expected: unknown, actual: unknown) {
   });
 }
 
-/** The events `run()` emits for a file with one suite, as of Node 26. */
+/**
+ * The events `run()` emits for a file with one suite, in Node 26's order:
+ * `test:dequeue` when a test begins, `test:start` just before its result.
+ * The stream stops while `top` is still executing.
+ */
 function mathFileEvents(): TestEvent[] {
   const base = { file: FILE, entryFile: FILE };
   const suite = { ...base, testId: 1, parentId: 0, nesting: 0, name: 'math' };
@@ -36,6 +40,7 @@ function mathFileEvents(): TestEvent[] {
   const top = { ...base, testId: 5, parentId: 0, nesting: 0, name: 'top' };
   return [
     { type: 'test:enqueue', data: { ...base, name: FILE, nesting: 0 } },
+    { type: 'test:dequeue', data: { ...base, name: FILE, nesting: 0 } },
     { type: 'test:stdout', data: { ...base, message: 'hello from adds\n' } },
     { type: 'test:stderr', data: { ...base, message: 'warning: careful\n' } },
     { type: 'test:enqueue', data: { ...suite, type: 'suite', line: 3 } },
@@ -43,12 +48,16 @@ function mathFileEvents(): TestEvent[] {
     { type: 'test:enqueue', data: { ...adds, type: 'test', line: 4 } },
     { type: 'test:enqueue', data: { ...fails, type: 'test', line: 5 } },
     { type: 'test:enqueue', data: { ...skips, type: 'test', line: 6 } },
+    { type: 'test:dequeue', data: { ...suite, type: 'suite' } },
+    { type: 'test:dequeue', data: { ...adds, type: 'test' } },
     { type: 'test:start', data: suite },
     { type: 'test:start', data: adds },
     {
       type: 'test:pass',
       data: { ...adds, details: { type: 'test', duration_ms: 0.4 } },
     },
+    // Node really does label some dequeued tests as suites.
+    { type: 'test:dequeue', data: { ...fails, type: 'suite' } },
     { type: 'test:start', data: fails },
     {
       type: 'test:fail',
@@ -61,6 +70,7 @@ function mathFileEvents(): TestEvent[] {
         },
       },
     },
+    { type: 'test:dequeue', data: { ...skips, type: 'test' } },
     { type: 'test:start', data: skips },
     {
       type: 'test:pass',
@@ -79,7 +89,7 @@ function mathFileEvents(): TestEvent[] {
         },
       },
     },
-    { type: 'test:start', data: top },
+    { type: 'test:dequeue', data: { ...top, type: 'test' } },
   ];
 }
 
@@ -117,8 +127,78 @@ describe('TestStore', () => {
       skipped: 1,
       running: 1,
       queued: 0,
+      remaining: 1,
       total: 4,
     });
+  });
+
+  test('a test counts as running from dequeue until its result', () => {
+    const store = new TestStore();
+    const slow = {
+      file: FILE,
+      testId: 1,
+      parentId: 0,
+      nesting: 0,
+      name: 'slow',
+    };
+    store.ingest({ type: 'test:enqueue', data: { ...slow, type: 'test' } });
+    assert.equal(store.counts.queued, 1);
+    assert.equal(store.counts.remaining, 1);
+
+    store.ingest({ type: 'test:dequeue', data: { ...slow, type: 'suite' } });
+    const node = store.getNode(`${FILE}#1`)!;
+    assert.equal(node.status, 'running');
+    assert.equal(node.kind, 'test', 'dequeue does not change the kind');
+    assert.equal(store.files[0]!.status, 'running');
+    assert.equal(store.counts.running, 1);
+
+    store.ingest({ type: 'test:start', data: slow });
+    store.ingest({
+      type: 'test:pass',
+      data: { ...slow, details: { type: 'test', duration_ms: 1500 } },
+    });
+    assert.equal(store.counts.running, 0);
+    assert.equal(store.counts.remaining, 0);
+    assert.equal(store.counts.passed, 1);
+
+    // A late dequeue never moves a finished test back to running.
+    store.ingest({ type: 'test:dequeue', data: slow });
+    assert.equal(node.status, 'passed');
+  });
+
+  test('test:complete settles a test before its delayed test:pass', () => {
+    const store = new TestStore();
+    const t = { file: FILE, testId: 1, parentId: 0, nesting: 0, name: 'later' };
+    store.ingest({ type: 'test:enqueue', data: { ...t, type: 'test' } });
+    store.ingest({ type: 'test:dequeue', data: t });
+    store.ingest({
+      type: 'test:complete',
+      data: {
+        ...t,
+        details: {
+          type: 'test',
+          duration_ms: 3,
+          passed: false,
+          error: assertionError(1, 2),
+        },
+      },
+    });
+    const node = store.getNode(`${FILE}#1`)!;
+    assert.equal(node.status, 'failed');
+    assert.equal(node.error?.expected, '1');
+    assert.equal(store.counts.remaining, 0);
+
+    // The held-back result arrives later and agrees.
+    store.ingest({ type: 'test:start', data: t });
+    store.ingest({
+      type: 'test:fail',
+      data: {
+        ...t,
+        details: { type: 'test', duration_ms: 3, error: assertionError(1, 2) },
+      },
+    });
+    assert.equal(node.status, 'failed');
+    assert.equal(store.counts.failed, 1);
   });
 
   test('keeps the assertion details and the captured output', () => {
@@ -147,6 +227,7 @@ describe('TestStore', () => {
 
     assert.equal(store.files[0]!.status, 'failed');
     assert.equal(store.files[0]!.durationMs, 42);
+    assert.deepEqual(store.fileProgress, { done: 1, total: 1 });
     assert.equal(store.durationMs, 50);
     assert.equal(store.runState, 'idle');
   });
@@ -225,7 +306,8 @@ describe('TestDashboard', () => {
       assert.match(screen, /Passed 1/);
       assert.match(screen, /Failed 1/);
       assert.match(screen, /Skipped 1/);
-      assert.match(screen, /Running 1/);
+      assert.match(screen, /Remaining 1/);
+      assert.match(screen, /Files 0\/1/);
       assert.match(screen, /✔ adds/);
       assert.match(screen, /✖ fails/);
       assert.match(screen, /○ skips/);

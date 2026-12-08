@@ -11,6 +11,11 @@ export interface RunnerOptions {
   files: string[];
   watch?: boolean;
   cwd?: string;
+  /**
+   * How many test files run at once. Default true: one fewer than the CPU
+   * count, as `node --test` does (`run()` on its own runs one at a time).
+   */
+  concurrency?: boolean | number;
 }
 
 /**
@@ -37,6 +42,7 @@ export class TestRunner implements RunController {
     const stream = run({
       files: this.options.files,
       watch: this.options.watch ?? true,
+      concurrency: this.options.concurrency ?? true,
       cwd: this.options.cwd,
       signal: abort.signal,
     });

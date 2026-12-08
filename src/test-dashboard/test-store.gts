@@ -71,6 +71,14 @@ export interface Counts {
   skipped: number;
   running: number;
   queued: number;
+  /** Running plus queued: tests announced that have no result yet. */
+  remaining: number;
+  total: number;
+}
+
+export interface FileProgress {
+  /** Files with a result (their per-file `test:summary` has arrived). */
+  done: number;
   total: number;
 }
 
@@ -104,6 +112,7 @@ export class TestStore {
       skipped: 0,
       running: 0,
       queued: 0,
+      remaining: 0,
       total: 0,
     };
     for (const node of this.allNodes) {
@@ -128,7 +137,20 @@ export class TestStore {
           break;
       }
     }
+    counts.remaining = counts.running + counts.queued;
     return counts;
+  }
+
+  /**
+   * Every file is announced as soon as the run starts, but a file's tests only
+   * once it begins, so file progress is the reliable measure of the whole run.
+   */
+  @cached
+  get fileProgress(): FileProgress {
+    return {
+      done: this.files.filter((file) => file.isTerminal).length,
+      total: this.files.length,
+    };
   }
 
   /** Every node, depth first, in definition order. */
@@ -193,7 +215,9 @@ export class TestStore {
         }
         return;
       case 'test:enqueue':
+      case 'test:dequeue':
       case 'test:start':
+      case 'test:complete':
       case 'test:pass':
       case 'test:fail':
         this.ingestTestEvent(event.type, data);
@@ -226,8 +250,8 @@ export class TestStore {
       return;
     }
 
-    const node = this.testNode(file, data);
-    if (type === 'test:start' && file.status === 'queued') {
+    const node = this.testNode(file, type, data);
+    if (type === 'test:dequeue' && file.status === 'queued') {
       file.status = 'running';
     }
     if (type === 'test:enqueue') {
@@ -242,15 +266,26 @@ export class TestStore {
     if (typeof data.line === 'number' && node.kind !== 'file') {
       node.line = data.line;
     }
-    if (type === 'test:start') {
+    // `test:dequeue` arrives as a test begins executing. Despite its name,
+    // `test:start` arrives only when the test reports its result, just before
+    // `test:pass` / `test:fail`. Neither should carry `type` over to the node:
+    // dequeue events can report `type: "suite"` for plain tests.
+    if (type === 'test:dequeue' || type === 'test:start') {
       // Events from child processes can arrive out of order: never move a
       // finished test back to running.
       if (!node.isTerminal) node.status = 'running';
       return;
     }
+    const details = data.details ?? {};
+    // `test:complete` arrives the moment a test finishes. With files running
+    // in parallel, the matching `test:pass` / `test:fail` can be held back
+    // until every earlier file has reported, so settle the test now.
+    if (type === 'test:complete') {
+      if (typeof details.passed !== 'boolean') return;
+      type = details.passed ? 'test:pass' : 'test:fail';
+    }
     if (type !== 'test:pass' && type !== 'test:fail') return;
 
-    const details = data.details ?? {};
     if (details.type === 'suite' && node.kind === 'test') node.kind = 'suite';
     if (typeof details.duration_ms === 'number') {
       node.durationMs = details.duration_ms;
@@ -289,7 +324,7 @@ export class TestStore {
     return node;
   }
 
-  private testNode(file: TestNode, data: any): TestNode {
+  private testNode(file: TestNode, type: string, data: any): TestNode {
     // testIds are unique per file (each file runs in its own process), so the
     // pair identifies a test; fall back to the name path if ids are missing.
     const id = data.testId ?? `${data.nesting}:${data.name}`;
@@ -301,7 +336,8 @@ export class TestStore {
       (data.parentId && this.nodes.get(`${file.file}#${data.parentId}`)) ||
       file;
     const kind: NodeKind =
-      data.type === 'suite' || data.details?.type === 'suite'
+      (type === 'test:enqueue' && data.type === 'suite') ||
+      data.details?.type === 'suite'
         ? 'suite'
         : 'test';
     node = new TestNode(key, file.file, String(data.name), kind, parent);

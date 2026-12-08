@@ -24,12 +24,13 @@ export default class DashboardHeader extends Component<HeaderSignature> {
 
   @cached
   get summary() {
-    const { counts, durationMs, runState } = this.args.store;
+    const { counts, fileProgress, durationMs, runState } = this.args.store;
     return {
       passed: `✔ Passed ${counts.passed}`,
       failed: `✖ Failed ${counts.failed}`,
       skipped: `○ Skipped ${counts.skipped}`,
-      running: `◐ Running ${counts.running}`,
+      remaining: `◐ Remaining ${counts.remaining}`,
+      files: `· Files ${fileProgress.done}/${fileProgress.total}`,
       duration: `⏱ ${formatDuration(durationMs) || '0ms'}`,
       state: RUN_STATE_LABEL[runState],
     };
@@ -61,7 +62,8 @@ export default class DashboardHeader extends Component<HeaderSignature> {
         <Span @fg={{this.colors.passed}}>{{this.summary.passed}}</Span>
         <Span @fg={{this.colors.failed}}>{{this.summary.failed}}</Span>
         <Span @fg={{this.colors.skipped}}>{{this.summary.skipped}}</Span>
-        <Span @fg={{this.colors.running}}>{{this.summary.running}}</Span>
+        <Span @fg={{this.colors.running}}>{{this.summary.remaining}}</Span>
+        <Span @fg="#cbd5e1">{{this.summary.files}}</Span>
         <Span @fg="#cbd5e1">{{this.summary.duration}}</Span>
         <Span @fg="#64748b">({{this.summary.state}})</Span>
       </Text>
