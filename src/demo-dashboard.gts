@@ -14,6 +14,7 @@ import {
 } from 'opentui-ember';
 import SelectList from './components/select-list.gts';
 import CounterDemo from './demos/counter.gts';
+import GradientFunDemo from './demos/gradient-fun.gts';
 import QrFunDemo from './demos/qr-fun.gts';
 import SpinnerFunDemo from './demos/spinner-fun.gts';
 
@@ -30,6 +31,13 @@ export const DEMOS: readonly DemoEntry[] = [
     name: 'Counter',
     description: 'Interactive keyboard counter (w/up, s/down)',
     component: CounterDemo,
+  },
+  {
+    id: 'gradient-fun',
+    name: 'Gradient Fun',
+    description:
+      '2D animated gradients via OpenTUI framebuffer post-processing across ASCII art, borders, text, and spinners.',
+    component: GradientFunDemo,
   },
   {
     id: 'qr-fun',
