@@ -3,8 +3,8 @@ import spinners, { type SpinnerName } from 'cli-spinners';
 import type Owner from '@ember/owner';
 import type { BorderSides } from '@opentui/core';
 import { Box, ScrollBox, Text, useKeyboard } from 'opentui-ember';
-import Spinner from './spinner.gts';
-import DebugOverlay from './debug-overlay.gts';
+import Spinner from '../components/spinner.gts';
+import DebugOverlay from '../components/debug-overlay.gts';
 import { tracked } from '@glimmer/tracking';
 
 /**

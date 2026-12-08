@@ -4,7 +4,7 @@ import {
   createCappyFillFrames,
   createCappyFrames,
   createSplitFrames,
-} from '../src/spinner-fun.gts';
+} from '../src/demos/spinner-fun.gts';
 
 /** No two neighboring frames are the same, including last → first on loop. */
 function assertNoStutter(frames: string[]) {

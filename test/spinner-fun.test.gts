@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { testRender } from 'opentui-ember/test-utils';
-import SpinnerFun from '../src/spinner-fun.gts';
+import SpinnerFun from '../src/demos/spinner-fun.gts';
 
 test('shows the header and a gallery of spinners', async () => {
   const setup = await testRender(SpinnerFun, { width: 120, height: 30 });
