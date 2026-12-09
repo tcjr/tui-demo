@@ -13,9 +13,11 @@ import {
   useRenderer,
 } from 'opentui-ember';
 import SelectList from './components/select-list.gts';
+import AquariumDemo from './demos/aquarium.gts';
 import ColorPickerDemo from './demos/color-picker.gts';
 import CounterDemo from './demos/counter.gts';
 import GradientDemo from './demos/gradients.gts';
+import MaritimeGalleryDemo from './demos/maritime-gallery.gts';
 import QrDemo from './demos/qr.gts';
 import SpinnerDemo from './demos/spinners.gts';
 
@@ -27,6 +29,13 @@ export interface DemoEntry {
 }
 
 export const DEMOS: readonly DemoEntry[] = [
+  {
+    id: 'aquarium',
+    name: 'Aquarium',
+    description:
+      'Virtual terminal aquarium with colorful, screen-scaled fish gliding back and forth (a/+ add, d/- remove).',
+    component: AquariumDemo,
+  },
   {
     id: 'color-picker',
     name: 'Color Picker',
@@ -46,6 +55,13 @@ export const DEMOS: readonly DemoEntry[] = [
     description:
       '2D animated gradients via OpenTUI framebuffer post-processing across ASCII art, borders, text, and spinners.',
     component: GradientDemo,
+  },
+  {
+    id: 'maritime-gallery',
+    name: 'Maritime Gallery',
+    description:
+      'Choose-your-fighter gallery of the aquarium fish: scroll the roster, see each species swim with its stats and lore.',
+    component: MaritimeGalleryDemo,
   },
   {
     id: 'qr',
