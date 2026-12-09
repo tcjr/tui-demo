@@ -3,6 +3,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import type { KeyEvent } from '@opentui/core';
 import {
+  AnimationTick,
   B,
   Box,
   Span,
@@ -11,70 +12,180 @@ import {
   useTerminalDimensions,
 } from 'opentui-ember';
 import Aquarium, {
+  MAX_BUBBLES,
   MAX_FISH,
-  addFishToState,
-  createAquariumState,
-  removeFishFromState,
-  spawnBubbleBurst,
-  type AquariumState,
+  createBubbleEntry,
+  createFishEntry,
+  createSchoolForTank,
+  getTankLayout,
+  refitFishEntriesForTank,
+  type BubbleEntry,
+  type FishEntry,
 } from '../components/aquarium.gts';
 import DebugOverlay from '../components/debug-overlay.gts';
 
 export default class AquariumDemo extends Component {
-  @tracked state: AquariumState;
-  @tracked fishCount: number;
+  @tracked tankWidth: number;
+  @tracked tankHeight: number;
+  @tracked fish: FishEntry[];
+  @tracked bubbles: BubbleEntry[] = [];
   @tracked paused = false;
   @tracked showHud = true;
-  @tracked revision = 0;
+
+  private nextFishId = 1;
+  private nextBubbleId = 1;
 
   constructor(owner: Owner, args: object) {
     super(owner, args);
     const dims = useTerminalDimensions(this);
-    const initialWidth = Math.max(20, dims.width);
-    const initialHeight = Math.max(8, dims.height - 1);
-    this.state = createAquariumState(initialWidth, initialHeight);
-    this.fishCount = this.state.fish.length;
+    this.tankWidth = Math.max(20, dims.width);
+    this.tankHeight = Math.max(8, dims.height - 1);
+
+    this.fish = createSchoolForTank(this.tankWidth, this.tankHeight, {
+      startId: this.nextFishId,
+    });
+    this.nextFishId += this.fish.length;
+
+    const layout = getTankLayout(this.tankWidth, this.tankHeight);
+    const initialBubbleCount = Math.max(
+      2,
+      Math.min(6, Math.floor(this.tankWidth / 22)),
+    );
+    const initialBubbles: BubbleEntry[] = [];
+    for (let i = 0; i < initialBubbleCount; i++) {
+      initialBubbles.push(
+        createBubbleEntry(
+          this.nextBubbleId++,
+          this.tankWidth,
+          this.tankHeight,
+          {
+            y:
+              layout.swimTop +
+              Math.random() * Math.max(1, layout.swimHeight - 1),
+          },
+        ),
+      );
+    }
+    this.bubbles = initialBubbles;
 
     useKeyboard(this, this.handleKey);
+  }
+
+  get fishCount(): number {
+    return this.fish.length;
   }
 
   get fishLabel(): string {
     return this.fishCount === 1 ? '1 fish' : `${this.fishCount} fish`;
   }
 
+  get ambientBubbleFps(): number | undefined {
+    return this.paused ? undefined : 1;
+  }
+
   addFish = (x?: number, y?: number) => {
-    const added = addFishToState(this.state, { x, y });
-    if (!added) return;
-    this.fishCount = this.state.fish.length;
-    this.revision++;
+    if (this.fish.length >= MAX_FISH) return;
+    const lastPaletteName = this.fish[this.fish.length - 1]?.palette.name;
+    const entry = createFishEntry(
+      this.nextFishId++,
+      this.tankWidth,
+      this.tankHeight,
+      { x, y, avoidPaletteName: lastPaletteName },
+    );
+    this.fish = [...this.fish, entry];
+    this.spawnBubbleBurst(
+      2,
+      entry.initialX + Math.floor(entry.Species.fishWidth / 2),
+      entry.initialY,
+    );
   };
 
   removeFish = () => {
-    const removed = removeFishFromState(this.state);
-    if (!removed) return;
-    this.fishCount = this.state.fish.length;
-    this.revision++;
+    if (this.fish.length === 0) return;
+    this.fish = this.fish.slice(0, -1);
   };
 
   clearFish = () => {
-    if (this.state.fish.length === 0) return;
-    this.state.fish.length = 0;
-    this.fishCount = 0;
-    this.revision++;
+    if (this.fish.length === 0) return;
+    this.fish = [];
   };
 
   restock = () => {
-    this.state = createAquariumState(this.state.width, this.state.height);
-    this.fishCount = this.state.fish.length;
-    this.revision++;
+    const fresh = createSchoolForTank(this.tankWidth, this.tankHeight, {
+      startId: this.nextFishId,
+    });
+    this.nextFishId += fresh.length;
+    this.fish = fresh;
+  };
+
+  spawnBubble = (x?: number, y?: number) => {
+    const layout = getTankLayout(this.tankWidth, this.tankHeight);
+    if (layout.swimHeight <= 1) return;
+    const bubble = createBubbleEntry(
+      this.nextBubbleId++,
+      this.tankWidth,
+      this.tankHeight,
+      { x, y },
+    );
+    const trimmed =
+      this.bubbles.length >= MAX_BUBBLES ? this.bubbles.slice(1) : this.bubbles;
+    this.bubbles = [...trimmed, bubble];
+  };
+
+  spawnBubbleBurst = (count = 5, originX?: number, originY?: number) => {
+    const layout = getTankLayout(this.tankWidth, this.tankHeight);
+    if (layout.swimHeight <= 1) return;
+    const added: BubbleEntry[] = [];
+    for (let i = 0; i < count; i++) {
+      const x =
+        originX !== undefined ? originX + (Math.random() - 0.5) * 4 : undefined;
+      const y =
+        originY !== undefined ? originY + Math.random() * 1.5 : undefined;
+      added.push(
+        createBubbleEntry(
+          this.nextBubbleId++,
+          this.tankWidth,
+          this.tankHeight,
+          { x, y },
+        ),
+      );
+    }
+    const combined = [...this.bubbles, ...added];
+    this.bubbles =
+      combined.length > MAX_BUBBLES
+        ? combined.slice(combined.length - MAX_BUBBLES)
+        : combined;
+  };
+
+  handleAmbientBubble = () => {
+    if (this.paused) return;
+    const desired = Math.max(1, Math.min(5, Math.floor(this.tankWidth / 24)));
+    if (this.bubbles.length < desired && Math.random() < 0.7) {
+      this.spawnBubble();
+    }
+  };
+
+  handleBubblePop = (id: number) => {
+    this.bubbles = this.bubbles.filter((b) => b.id !== id);
+  };
+
+  handleTankResize = (width: number, height: number) => {
+    if (width === this.tankWidth && height === this.tankHeight) return;
+    this.tankWidth = width;
+    this.tankHeight = height;
+    this.fish = refitFishEntriesForTank(
+      this.fish,
+      width,
+      height,
+      () => this.nextFishId++,
+    );
   };
 
   handleTankClick = (x: number, y: number) => {
-    if (this.state.fish.length < MAX_FISH) {
+    if (this.fish.length < MAX_FISH) {
       this.addFish(x, y);
     } else {
-      spawnBubbleBurst(this.state, 5, x, Math.random, y);
-      this.revision++;
+      this.spawnBubbleBurst(4, x, y);
     }
   };
 
@@ -106,20 +217,22 @@ export default class AquariumDemo extends Component {
     } else if (name === 'space') {
       this.paused = !this.paused;
     } else if (name === 'b') {
-      spawnBubbleBurst(this.state, 6);
-      this.revision++;
+      this.spawnBubbleBurst(5);
     } else if (name === 'r') {
       this.restock();
     } else if (name === 'c') {
       this.clearFish();
     } else if (name === 'h') {
       this.showHud = !this.showHud;
-      this.revision++;
     }
   };
 
   <template>
     <DebugOverlay />
+    <AnimationTick
+      @fps={{this.ambientBubbleFps}}
+      @onTick={{this.handleAmbientBubble}}
+    />
     <Box @style={{hash flexDirection="column" width="100%" height="100%"}}>
       {{#if this.showHud}}
         <Box
@@ -140,10 +253,15 @@ export default class AquariumDemo extends Component {
       {{/if}}
 
       <Aquarium
-        @state={{this.state}}
+        @fish={{this.fish}}
+        @bubbles={{this.bubbles}}
+        @width={{this.tankWidth}}
+        @height={{this.tankHeight}}
         @paused={{this.paused}}
-        @revision={{this.revision}}
+        @onTankResize={{this.handleTankResize}}
         @onTankClick={{this.handleTankClick}}
+        @onBubble={{this.spawnBubble}}
+        @onBubblePop={{this.handleBubblePop}}
         @style={{hash flexGrow=1 width="100%"}}
       />
     </Box>
