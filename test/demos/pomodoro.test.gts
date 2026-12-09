@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { fonts, measureText } from '@opentui/core';
+import { RGBA, fonts, measureText } from '@opentui/core';
 import { ManualClock } from '@opentui/core/testing';
 import { testRender } from 'opentui-ember/test-utils';
 import Pomodoro, {
   CLOCK_FONT,
   formatClock,
-  progressBar,
 } from '../../src/demos/pomodoro.gts';
 
 /** Strips color tags from `@opentui/core`'s font definition for frame assertions. */
@@ -40,13 +39,40 @@ test('huge clock font has a constant width for every time', () => {
   assert.deepEqual([...widths], [60]);
 });
 
-test('progressBar always fills exactly its width', () => {
-  for (let f = 0; f <= 1; f += 0.013) {
-    const { filled, empty } = progressBar(f, 30);
-    assert.equal(filled.length + empty.length, 30, `fraction ${f}`);
+const FOCUS_BG = RGBA.fromHex('#f87171').toString();
+const TRACK_BG = RGBA.fromHex('#1e293b').toString();
+
+test('progress bar fills proportionally as time elapses', async () => {
+  const { setup, frame, advance } = await setupTimer();
+
+  const barCells = () => {
+    const line = setup
+      .captureSpans()
+      .lines.find((l) => l.spans.some((s) => s.text.includes('elapsed')));
+    assert.ok(line, 'expected elapsed/progress bar row');
+    let filled = 0;
+    let empty = 0;
+    for (const span of line.spans) {
+      const bg = span.bg?.toString();
+      if (bg === FOCUS_BG) filled += span.width;
+      else if (bg === TRACK_BG) empty += span.width;
+    }
+    return { filled, empty };
+  };
+
+  try {
+    await frame();
+    const start = barCells();
+    assert.equal(start.filled, 0);
+    assert.equal(start.empty, 39);
+
+    await advance(5000);
+    const half = barCells();
+    assert.equal(half.filled + half.empty, 39);
+    assert.ok(half.filled >= 19 && half.filled <= 20, `half: ${half.filled}`);
+  } finally {
+    await setup.dispose();
   }
-  assert.equal(progressBar(1, 10).filled, '█'.repeat(10));
-  assert.equal(progressBar(0.05, 10).filled, '▌');
 });
 
 const SmallTimer = <template>

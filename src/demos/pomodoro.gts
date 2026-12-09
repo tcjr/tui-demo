@@ -26,24 +26,6 @@ export function formatClock(ms: number): string {
   return `${mm}:${ss}`;
 }
 
-const PARTIAL_BLOCKS = ['', '▏', '▎', '▍', '▌', '▋', '▊', '▉'];
-
-/**
- * A fixed-width progress bar with 1/8-cell resolution. Returns the filled part
- * (whole blocks plus at most one partial block) and the empty remainder, which
- * always add up to `width` cells.
- */
-export function progressBar(
-  fraction: number,
-  width: number,
-): { filled: string; empty: string } {
-  const eighths = Math.round(Math.min(1, Math.max(0, fraction)) * width * 8);
-  const whole = Math.floor(eighths / 8);
-  const partial = PARTIAL_BLOCKS[eighths % 8]!;
-  const filled = '█'.repeat(whole) + partial;
-  return { filled, empty: ' '.repeat(width - whole - (partial ? 1 : 0)) };
-}
-
 type PhaseId = 'focus' | 'short' | 'long';
 
 interface Phase {
@@ -216,16 +198,9 @@ export default class PomodoroDemo extends Component<PomodoroSignature> {
     return `${String(Math.floor(this.fraction * 100)).padStart(3)}%`;
   }
 
-  /** Width remaining for the inline progress bar between elapsed time and percent. */
-  get barWidth() {
-    return Math.max(
-      1,
-      this.width - this.elapsedLabel.length - this.percent.length - 4,
-    );
-  }
-
-  get bar() {
-    return progressBar(this.fraction, this.barWidth);
+  get barWidth(): `${number}%` {
+    const pct = Math.min(100, Math.max(0, this.fraction * 100));
+    return `${pct}%`;
   }
 
   /** While paused, the clock blinks between the phase palette and dim gray. */
@@ -317,16 +292,17 @@ export default class PomodoroDemo extends Component<PomodoroSignature> {
           @color={{this.clockColors}}
         />
 
-        <Box
-          @style={{hash
-            flexDirection="row"
-            justifyContent="space-between"
-            width=this.width
-          }}
-        >
+        <Box @style={{hash flexDirection="row" gap=2 width=this.width}}>
           <Text @fg={{DIM_COLOR}}>{{this.elapsedLabel}}</Text>
-          {{! prettier-ignore }}
-          <Text @bg={{TRACK_COLOR}} @wrapMode="none"><Span @fg={{this.phase.color}}>{{this.bar.filled}}</Span>{{this.bar.empty}}</Text>
+          <Box
+            @backgroundColor={{TRACK_COLOR}}
+            @style={{hash flexGrow=1 height=1}}
+          >
+            <Box
+              @backgroundColor={{this.phase.color}}
+              @style={{hash width=this.barWidth height=1}}
+            />
+          </Box>
           <Text @fg={{DIM_COLOR}}>{{this.percent}}</Text>
         </Box>
 

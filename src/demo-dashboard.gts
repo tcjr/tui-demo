@@ -52,7 +52,7 @@ export const DEMOS: readonly DemoEntry[] = [
     id: 'pomodoro',
     name: 'Pomodoro Timer',
     description:
-      'Focus/break interval timer with OpenTUI AsciiFont digits, a smooth progress bar, and session counters. Live ticking without layout jitter.',
+      'Focus/break interval timer with OpenTUI AsciiFont digits, a progress bar, and session counters. Live ticking without layout jitter.',
     component: PomodoroDemo,
   },
   {
