@@ -16,6 +16,7 @@ import SelectList from './components/select-list.gts';
 import ColorPickerDemo from './demos/color-picker.gts';
 import CounterDemo from './demos/counter.gts';
 import GradientDemo from './demos/gradients.gts';
+import PomodoroDemo from './demos/pomodoro.gts';
 import QrDemo from './demos/qr.gts';
 import SpinnerDemo from './demos/spinners.gts';
 
@@ -46,6 +47,13 @@ export const DEMOS: readonly DemoEntry[] = [
     description:
       '2D animated gradients via OpenTUI framebuffer post-processing across ASCII art, borders, text, and spinners.',
     component: GradientDemo,
+  },
+  {
+    id: 'pomodoro',
+    name: 'Pomodoro Timer',
+    description:
+      'Focus/break interval timer with big block digits, a smooth progress bar, and session counters. Live ticking without layout jitter.',
+    component: PomodoroDemo,
   },
   {
     id: 'qr',
