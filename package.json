@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "type": "module",
   "bin": {
-    "tui-demo": "./bin/tui-demo.js"
+    "tui-demo": "bin/tui-demo.js"
   },
   "files": [
     "bin",
