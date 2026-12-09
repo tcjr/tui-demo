@@ -2,7 +2,9 @@ import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import type { KeyEvent } from '@opentui/core';
+import { measureText } from '@opentui/core';
 import {
+  AsciiFont,
   B,
   Box,
   Span,
@@ -11,35 +13,10 @@ import {
   useKeyboard,
 } from 'opentui-ember';
 
-/**
- * 3×5 bitmaps for the big clock digits. Each "#" becomes a two-cell block so
- * the glyphs look roughly square in a terminal. Every glyph has the same
- * width, so the clock never changes size as the digits change.
- */
-const GLYPHS: Record<string, string[]> = {
-  '0': ['###', '#.#', '#.#', '#.#', '###'],
-  '1': ['.#.', '##.', '.#.', '.#.', '###'],
-  '2': ['###', '..#', '###', '#..', '###'],
-  '3': ['###', '..#', '###', '..#', '###'],
-  '4': ['#.#', '#.#', '###', '..#', '..#'],
-  '5': ['###', '#..', '###', '..#', '###'],
-  '6': ['###', '#..', '###', '#.#', '###'],
-  '7': ['###', '..#', '..#', '..#', '..#'],
-  '8': ['###', '#.#', '###', '#.#', '###'],
-  '9': ['###', '#.#', '###', '..#', '###'],
-  ':': ['.', '#', '.', '#', '.'],
-};
+export const CLOCK_FONT = 'huge' as const;
 
-/** Renders `text` (digits and colons) as five rows of block characters. */
-export function bigText(text: string): string[] {
-  return [0, 1, 2, 3, 4].map((row) =>
-    [...text]
-      .map((ch) =>
-        (GLYPHS[ch]?.[row] ?? '').replace(/#/g, '██').replace(/\./g, '  '),
-      )
-      .join(' '),
-  );
-}
+/** Width of the `MM:SS` clock in the `huge` font (tabular digits: always 60 cols). */
+const CLOCK_WIDTH = measureText({ text: '00:00', font: CLOCK_FONT }).width;
 
 /** Formats milliseconds as MM:SS, rounding up so 25:00 shows at the start. */
 export function formatClock(ms: number): string {
@@ -73,12 +50,29 @@ interface Phase {
   id: PhaseId;
   label: string;
   color: string;
+  /** Two-tone `[outline, fill]` palette for the `huge` ASCII font. */
+  fontColors: [string, string];
 }
 
 const PHASES: Record<PhaseId, Phase> = {
-  focus: { id: 'focus', label: 'FOCUS', color: '#f87171' },
-  short: { id: 'short', label: 'SHORT BREAK', color: '#4ade80' },
-  long: { id: 'long', label: 'LONG BREAK', color: '#38bdf8' },
+  focus: {
+    id: 'focus',
+    label: 'FOCUS',
+    color: '#f87171',
+    fontColors: ['#f87171', '#fca5a5'],
+  },
+  short: {
+    id: 'short',
+    label: 'SHORT BREAK',
+    color: '#4ade80',
+    fontColors: ['#4ade80', '#86efac'],
+  },
+  long: {
+    id: 'long',
+    label: 'LONG BREAK',
+    color: '#38bdf8',
+    fontColors: ['#38bdf8', '#7dd3fc'],
+  },
 };
 
 const MINUTE = 60_000;
@@ -86,6 +80,7 @@ const FAST_SPEED = 60;
 const TICK_FPS = 10;
 const TRACK_COLOR = '#1e293b';
 const DIM_COLOR = '#64748b';
+const DIM_FONT_COLORS: [string, string] = [DIM_COLOR, '#475569'];
 
 interface PomodoroSignature {
   Args: {
@@ -204,13 +199,9 @@ export default class PomodoroDemo extends Component<PomodoroSignature> {
     return formatClock(this.remainingMs);
   }
 
-  get digitRows() {
-    return bigText(this.clock);
-  }
-
-  /** Width of the big clock, so the bar and labels line up with it. */
+  /** Width of the `huge` clock, so the header, bar, and stats line up with it. */
   get width() {
-    return this.digitRows[0]!.length;
+    return CLOCK_WIDTH;
   }
 
   get elapsedLabel() {
@@ -221,20 +212,28 @@ export default class PomodoroDemo extends Component<PomodoroSignature> {
     return this.elapsedMs / this.duration;
   }
 
-  get bar() {
-    return progressBar(this.fraction, this.width);
-  }
-
   get percent() {
     return `${String(Math.floor(this.fraction * 100)).padStart(3)}%`;
   }
 
-  /** While paused, the clock blinks between the phase color and a dim gray. */
-  get clockColor() {
-    if (this.running) return this.phase.color;
+  /** Width remaining for the inline progress bar between elapsed time and percent. */
+  get barWidth() {
+    return Math.max(
+      1,
+      this.width - this.elapsedLabel.length - this.percent.length - 4,
+    );
+  }
+
+  get bar() {
+    return progressBar(this.fraction, this.barWidth);
+  }
+
+  /** While paused, the clock blinks between the phase palette and dim gray. */
+  get clockColors(): [string, string] {
+    if (this.running) return this.phase.fontColors;
     return Math.floor(this.pausedMs / 500) % 2 === 0
-      ? this.phase.color
-      : DIM_COLOR;
+      ? this.phase.fontColors
+      : DIM_FONT_COLORS;
   }
 
   get status() {
@@ -294,8 +293,8 @@ export default class PomodoroDemo extends Component<PomodoroSignature> {
         @style={{hash
           flexDirection="column"
           alignItems="center"
-          paddingX=3
-          paddingY=1
+          paddingX=2
+          paddingY=0
           gap=1
         }}
       >
@@ -312,21 +311,23 @@ export default class PomodoroDemo extends Component<PomodoroSignature> {
           </Text>
         </Box>
 
-        <Box @style={{hash flexDirection="column"}}>
-          {{#each this.digitRows as |row|}}
-            <Text @fg={{this.clockColor}} @wrapMode="none">{{row}}</Text>
-          {{/each}}
-        </Box>
+        <AsciiFont
+          @text={{this.clock}}
+          @font={{CLOCK_FONT}}
+          @color={{this.clockColors}}
+        />
 
-        <Box @style={{hash flexDirection="column" width=this.width}}>
+        <Box
+          @style={{hash
+            flexDirection="row"
+            justifyContent="space-between"
+            width=this.width
+          }}
+        >
+          <Text @fg={{DIM_COLOR}}>{{this.elapsedLabel}}</Text>
           {{! prettier-ignore }}
           <Text @bg={{TRACK_COLOR}} @wrapMode="none"><Span @fg={{this.phase.color}}>{{this.bar.filled}}</Span>{{this.bar.empty}}</Text>
-          <Box
-            @style={{hash flexDirection="row" justifyContent="space-between"}}
-          >
-            <Text @fg={{DIM_COLOR}}>{{this.elapsedLabel}}</Text>
-            <Text @fg={{DIM_COLOR}}>{{this.percent}}</Text>
-          </Box>
+          <Text @fg={{DIM_COLOR}}>{{this.percent}}</Text>
         </Box>
 
         <Box
@@ -337,21 +338,9 @@ export default class PomodoroDemo extends Component<PomodoroSignature> {
           }}
         >
           {{! prettier-ignore }}
-          <Text>{{#each this.dots as |dot|}}<Span @fg={{dot.color}}>{{dot.char}} </Span>{{/each}}<Span @fg={{DIM_COLOR}}>session {{this.sessionNumber}}/{{this.sessionsPerRound}}</Span></Text>
-          <Text @fg={{DIM_COLOR}}>round {{this.round}}</Text>
-        </Box>
-
-        <Box
-          @style={{hash
-            flexDirection="row"
-            justifyContent="space-between"
-            width=this.width
-          }}
-        >
+          <Text>{{#each this.dots as |dot|}}<Span @fg={{dot.color}}>{{dot.char}} </Span>{{/each}}<Span @fg={{DIM_COLOR}}>session {{this.sessionNumber}}/{{this.sessionsPerRound}} · round {{this.round}}</Span></Text>
           {{! prettier-ignore }}
-          <Text @fg={{DIM_COLOR}}>completed <Span @fg="#e2e8f0">{{this.completedFocus}}</Span></Text>
-          {{! prettier-ignore }}
-          <Text @fg={{DIM_COLOR}}>focused <Span @fg="#e2e8f0">{{this.focusTime}}</Span></Text>
+          <Text @fg={{DIM_COLOR}}>completed <Span @fg="#e2e8f0">{{this.completedFocus}}</Span> · focused <Span @fg="#e2e8f0">{{this.focusTime}}</Span></Text>
         </Box>
       </Box>
 

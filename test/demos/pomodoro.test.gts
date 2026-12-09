@@ -1,12 +1,28 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { fonts, measureText } from '@opentui/core';
 import { ManualClock } from '@opentui/core/testing';
 import { testRender } from 'opentui-ember/test-utils';
 import Pomodoro, {
-  bigText,
+  CLOCK_FONT,
   formatClock,
   progressBar,
 } from '../../src/demos/pomodoro.gts';
+
+/** Strips color tags from `@opentui/core`'s font definition for frame assertions. */
+function renderedClockRows(time: string): string[] {
+  const font = fonts[CLOCK_FONT];
+  return Array.from({ length: font.lines }, (_, row) =>
+    [...time]
+      .map((ch) =>
+        (font.chars[ch as keyof typeof font.chars]?.[row] ?? '').replace(
+          /<\/?c\d+>/g,
+          '',
+        ),
+      )
+      .join(' '.repeat(font.letterspace_size)),
+  );
+}
 
 test('formatClock rounds up to whole seconds', () => {
   assert.equal(formatClock(25 * 60_000), '25:00');
@@ -15,13 +31,13 @@ test('formatClock rounds up to whole seconds', () => {
   assert.equal(formatClock(0), '00:00');
 });
 
-test('bigText rows have the same width for every time', () => {
+test('huge clock font has a constant width for every time', () => {
   const widths = new Set(
-    ['00:00', '11:11', '25:00', '88:88'].flatMap((t) =>
-      bigText(t).map((row) => row.length),
+    ['00:00', '11:11', '25:00', '88:88', '01:23', '45:67', '99:99'].map(
+      (t) => measureText({ text: t, font: CLOCK_FONT }).width,
     ),
   );
-  assert.deepEqual([...widths], [30]);
+  assert.deepEqual([...widths], [60]);
 });
 
 test('progressBar always fills exactly its width', () => {
@@ -62,18 +78,18 @@ async function setupTimer() {
   return { setup, frame, advance, press };
 }
 
-/** The big clock's top row for a given time, to look for in a frame. */
-const clockRow = (time: string) => bigText(time)[0]!;
+/** Checks that every row of the `huge` ASCII clock for `time` appears in the frame. */
 const hasClock = (frame: string, time: string) =>
-  bigText(time).every((row) => frame.includes(row));
+  renderedClockRows(time).every((row) => frame.includes(row));
 
-test('counts down live and keeps a stable layout', async () => {
+test('counts down live and keeps a stable layout in 80x24', async () => {
   const { setup, frame, advance } = await setupTimer();
 
   try {
     const start = await frame();
     assert.match(start, /FOCUS/);
     assert.match(start, /RUNNING/);
+    assert.match(start, /space pause\/resume/);
     assert.ok(hasClock(start, '00:10'), `expected 00:10 in:\n${start}`);
 
     const later = await advance(3000);
@@ -86,7 +102,7 @@ test('counts down live and keeps a stable layout', async () => {
         .split('\n')
         .map((line) => [line.indexOf('╭'), line.indexOf('╰')].join(','));
     assert.deepEqual(edges(later), edges(start));
-    assert.ok(clockRow('00:07').length === clockRow('00:10').length);
+    assert.ok(start.includes('╭') && start.includes('╰'));
   } finally {
     await setup.dispose();
   }
