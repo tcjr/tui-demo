@@ -13,6 +13,7 @@ import {
   useRenderer,
 } from 'opentui-ember';
 import SelectList from './components/select-list.gts';
+import AquariumDemo from './demos/aquarium.gts';
 import ColorPickerDemo from './demos/color-picker.gts';
 import CounterDemo from './demos/counter.gts';
 import GradientDemo from './demos/gradients.gts';
@@ -27,6 +28,13 @@ export interface DemoEntry {
 }
 
 export const DEMOS: readonly DemoEntry[] = [
+  {
+    id: 'aquarium',
+    name: 'Aquarium',
+    description:
+      'Virtual terminal aquarium with colorful, screen-scaled fish gliding back and forth (a/+ add, d/- remove).',
+    component: AquariumDemo,
+  },
   {
     id: 'color-picker',
     name: 'Color Picker',
