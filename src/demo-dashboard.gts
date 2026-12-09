@@ -16,6 +16,7 @@ import SelectList from './components/select-list.gts';
 import ColorPickerDemo from './demos/color-picker.gts';
 import CounterDemo from './demos/counter.gts';
 import GradientDemo from './demos/gradients.gts';
+import MinesweeperDemo from './demos/minesweeper.gts';
 import QrDemo from './demos/qr.gts';
 import SpinnerDemo from './demos/spinners.gts';
 
@@ -46,6 +47,13 @@ export const DEMOS: readonly DemoEntry[] = [
     description:
       '2D animated gradients via OpenTUI framebuffer post-processing across ASCII art, borders, text, and spinners.',
     component: GradientDemo,
+  },
+  {
+    id: 'minesweeper',
+    name: 'Minesweeper',
+    description:
+      'Classic minesweeper with keyboard navigation, flood-fill reveal, and flagging.',
+    component: MinesweeperDemo,
   },
   {
     id: 'qr',
