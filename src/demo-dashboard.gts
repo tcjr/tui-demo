@@ -20,6 +20,7 @@ import MinesweeperDemo from './demos/minesweeper.gts';
 import PomodoroDemo from './demos/pomodoro.gts';
 import QrDemo from './demos/qr.gts';
 import SpinnerDemo from './demos/spinners.gts';
+import SplitPaneDemo from './demos/split-pane.gts';
 
 export interface DemoEntry {
   id: string;
@@ -75,6 +76,13 @@ export const DEMOS: readonly DemoEntry[] = [
     description:
       'Scrollable gallery of cli-spinners & custom animations. Demonstrates building a custom TUI component.',
     component: SpinnerDemo,
+  },
+  {
+    id: 'split-pane',
+    name: 'Split Pane',
+    description:
+      'Nested resizable split panes wrapping opentui-split with mouse drag, keyboard resize, focus cycling, and pane reordering.',
+    component: SplitPaneDemo,
   },
 ];
 

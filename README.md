@@ -11,7 +11,7 @@ npx @tcjr/tui-demo            # or: pnpm dlx @tcjr/tui-demo
 npx @tcjr/tui-demo counter    # jump straight to a single demo
 ```
 
-Available demos: `color-picker`, `counter`, `gradient`, `minesweeper`, `pomodoro`, `qr`, `spinner`.
+Available demos: `color-picker`, `counter`, `gradient`, `minesweeper`, `pomodoro`, `qr`, `spinner`, `split-pane`.
 
 ## Scripts
 
