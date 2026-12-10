@@ -38,11 +38,10 @@ export default class NeonDart extends FishComponent {
       @onTick={{this.handleTick}}
       @onPoke={{this.handlePoke}}
     >
+      {{! prettier-ignore }}
       {{#if this.isFacingRight}}
-        {{! prettier-ignore }}
         <Text @fg={{@palette.body}}><Span @fg={{@palette.accent}}>{{this.rightTail}}</Span>=<Span @fg={{@palette.accent}}>*</Span><Span @fg={{@palette.eye}}>°</Span>&gt;</Text>
       {{else}}
-        {{! prettier-ignore }}
         <Text @fg={{@palette.body}}>&lt;<Span @fg={{@palette.eye}}>°</Span><Span @fg={{@palette.accent}}>*</Span>=<Span @fg={{@palette.accent}}>{{this.leftTail}}</Span></Text>
       {{/if}}
     </FishSprite>
