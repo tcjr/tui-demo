@@ -1,2 +1,2 @@
 minimumReleaseAgeExclude:
-  - opentui-ember@0.1.0
+  - opentui-ember@0.1.0 || 0.2.0
