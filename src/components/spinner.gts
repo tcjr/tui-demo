@@ -119,6 +119,9 @@ export default class Spinner extends Component<SpinnerSignature> {
   }
 
   <template>
-    <Text @fg={{if @color @color "white"}}>{{this.frame}}</Text>
+    <Text
+      @fg={{if @color @color "white"}}
+      @whiteSpace="pre"
+    >{{this.frame}}</Text>
   </template>
 }

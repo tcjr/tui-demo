@@ -78,9 +78,7 @@ export default class App extends Component {
           <Text>Color:</Text>
           {{#each this.presets as |preset|}}
             {{! prettier-ignore }}
-            <Text @fg={{preset.hex}}>
-              {{if (this.isCurrent preset.hex) "▶" " "}}{{preset.key}} {{preset.name}}
-            </Text>
+            <Text @fg={{preset.hex}} @whiteSpace="pre">{{if (this.isCurrent preset.hex) "▶" " "}}{{preset.key}} {{preset.name}}</Text>
           {{/each}}
         </Box>
       </Box>

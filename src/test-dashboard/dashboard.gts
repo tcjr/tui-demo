@@ -203,7 +203,7 @@ export default class TestDashboard extends Component<DashboardSignature> {
         @flexDirection="row"
         @paddingLeft={{1}}
       >
-        <Text @fg="#eab308" @flexShrink={{0}}>/ </Text>
+        <Text @fg="#eab308" @flexShrink={{0}} @whiteSpace="pre">/ </Text>
         <Input
           @value={{this.query}}
           @placeholder={{this.filterPlaceholder}}

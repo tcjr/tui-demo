@@ -143,9 +143,11 @@ export default class GradientDemo extends Component {
                   marginBottom=1
                 }}
               >
-                <Text>
-                  <B>{{if (this.isSelected preset) "▶ " "  "}}{{preset}}</B>
-                </Text>
+                <Text @whiteSpace="pre"><B>{{if
+                      (this.isSelected preset)
+                      "▶ "
+                      "  "
+                    }}{{preset}}</B></Text>
                 <Text>The quick brown fox jumps</Text>
                 <Text>{{this.swatch}}</Text>
               </Gradient>

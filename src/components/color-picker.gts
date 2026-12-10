@@ -372,9 +372,10 @@ export default class ColorPicker extends Component<ColorPickerSignature> {
       </Box>
 
       <Box @flexDirection="row" @gap={{1}}>
-        <Text @fg={{if (this.isChannelActive "h") "#38bdf8" "#94a3b8"}}>
-          {{if (this.isChannelActive "h") "▶" " "}}H
-        </Text>
+        <Text
+          @fg={{if (this.isChannelActive "h") "#38bdf8" "#94a3b8"}}
+          @whiteSpace="pre"
+        >{{if (this.isChannelActive "h") "▶" " "}}H</Text>
         <Box
           @width={{this.trackWidth}}
           @height={{1}}
@@ -383,13 +384,14 @@ export default class ColorPicker extends Component<ColorPickerSignature> {
         >
           <Text @content={{this.hueTrack}} />
         </Box>
-        <Text @fg="#cbd5e1">{{this.hueDisplay}}</Text>
+        <Text @fg="#cbd5e1" @whiteSpace="pre">{{this.hueDisplay}}</Text>
       </Box>
 
       <Box @flexDirection="row" @gap={{1}}>
-        <Text @fg={{if (this.isChannelActive "s") "#38bdf8" "#94a3b8"}}>
-          {{if (this.isChannelActive "s") "▶" " "}}S
-        </Text>
+        <Text
+          @fg={{if (this.isChannelActive "s") "#38bdf8" "#94a3b8"}}
+          @whiteSpace="pre"
+        >{{if (this.isChannelActive "s") "▶" " "}}S</Text>
         <Box
           @width={{this.trackWidth}}
           @height={{1}}
@@ -398,13 +400,14 @@ export default class ColorPicker extends Component<ColorPickerSignature> {
         >
           <Text @content={{this.satTrack}} />
         </Box>
-        <Text @fg="#cbd5e1">{{this.satDisplay}}</Text>
+        <Text @fg="#cbd5e1" @whiteSpace="pre">{{this.satDisplay}}</Text>
       </Box>
 
       <Box @flexDirection="row" @gap={{1}}>
-        <Text @fg={{if (this.isChannelActive "l") "#38bdf8" "#94a3b8"}}>
-          {{if (this.isChannelActive "l") "▶" " "}}L
-        </Text>
+        <Text
+          @fg={{if (this.isChannelActive "l") "#38bdf8" "#94a3b8"}}
+          @whiteSpace="pre"
+        >{{if (this.isChannelActive "l") "▶" " "}}L</Text>
         <Box
           @width={{this.trackWidth}}
           @height={{1}}
@@ -413,7 +416,7 @@ export default class ColorPicker extends Component<ColorPickerSignature> {
         >
           <Text @content={{this.lightTrack}} />
         </Box>
-        <Text @fg="#cbd5e1">{{this.lightDisplay}}</Text>
+        <Text @fg="#cbd5e1" @whiteSpace="pre">{{this.lightDisplay}}</Text>
       </Box>
 
       {{#if this.swatches.length}}
