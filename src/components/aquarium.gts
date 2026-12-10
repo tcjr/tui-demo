@@ -157,6 +157,9 @@ export function createSchoolForTank(
     0,
     MAX_FISH,
   );
+  console.log(
+    `Based on tank size (${width}x${height}), adding ${targetCount} fish to tank`,
+  );
   const available = getAvailableSpecies(layout.width, layout.height);
   const tiers = getAvailableSizeTiers(layout.width, layout.height);
 
@@ -211,12 +214,12 @@ export function refitFishEntriesForTank(
   const largestFitting = available[available.length - 1]!;
   const layout = getTankLayout(width, height);
 
-  let changed = false;
+  let downscaledCount = 0;
   const next = fish.map((entry) => {
     if (speciesFitsTank(entry.Species, width, height)) {
       return entry;
     }
-    changed = true;
+    downscaledCount++;
     return {
       ...entry,
       id: allocateId(),
@@ -234,7 +237,13 @@ export function refitFishEntriesForTank(
     };
   });
 
-  return changed ? next : [...fish];
+  if (downscaledCount > 0) {
+    console.warn(
+      `Tank shrunk to ${width}x${height}; downscaled ${downscaledCount} oversized fish to ${largestFitting.speciesName}`,
+    );
+  }
+
+  return downscaledCount > 0 ? next : [...fish];
 }
 
 export interface CreateBubbleOptions {
@@ -342,6 +351,10 @@ export function generateTankScenery(
     });
   }
 
+  console.debug(
+    `Generated scenery for ${width}x${height} tank (${seaweed.length} kelp strands, ${seabed.length} seabed features)`,
+  );
+
   return { seaweed, seabed };
 }
 
@@ -425,6 +438,9 @@ export default class Aquarium extends Component<AquariumSignature> {
       height > 0 &&
       (width !== this.args.width || height !== this.args.height)
     ) {
+      console.info(
+        `Tank resized from ${this.args.width}x${this.args.height} to ${width}x${height}`,
+      );
       this.args.onTankResize?.(width, height);
     }
   }

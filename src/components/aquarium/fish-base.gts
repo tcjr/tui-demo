@@ -224,6 +224,9 @@ export default class FishComponent extends Component<FishSignature> {
   handlePoke = (event: MouseEvent) => {
     event.stopPropagation();
     this.direction = this.direction === 1 ? -1 : 1;
+    console.log(
+      `Poked ${this.speciesMeta.speciesName} (${this.args.palette.name}), turning ${this.direction === 1 ? 'right' : 'left'}`,
+    );
     this.onPoke();
     if (this.args.onBubble) {
       const mouthX =

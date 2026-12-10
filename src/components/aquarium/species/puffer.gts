@@ -22,6 +22,7 @@ export default class Puffer extends FishComponent {
   protected override onPoke(): void {
     this.puffed = true;
     this.puffRemaining = 1.6;
+    console.warn('Puffer puffed up!');
   }
 
   protected override get speedMultiplier(): number {
@@ -33,6 +34,7 @@ export default class Puffer extends FishComponent {
       this.puffRemaining = Math.max(0, this.puffRemaining - dt);
       if (this.puffRemaining === 0) {
         this.puffed = false;
+        console.debug('Puffer calmed down and deflated');
       }
     }
     super.stepMovement(dt);

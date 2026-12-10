@@ -84,7 +84,10 @@ export default class AquariumDemo extends Component {
   }
 
   addFish = (x?: number, y?: number) => {
-    if (this.fish.length >= MAX_FISH) return;
+    if (this.fish.length >= MAX_FISH) {
+      console.warn(`Tank is full (${MAX_FISH} fish max)`);
+      return;
+    }
     const lastPaletteName = this.fish[this.fish.length - 1]?.palette.name;
     const entry = createFishEntry(
       this.nextFishId++,
@@ -93,6 +96,9 @@ export default class AquariumDemo extends Component {
       { x, y, avoidPaletteName: lastPaletteName },
     );
     this.fish = [...this.fish, entry];
+    console.log(
+      `Added ${entry.Species.speciesName} (${entry.palette.name}) to tank (${this.fish.length}/${MAX_FISH})`,
+    );
     this.spawnBubbleBurst(
       2,
       entry.initialX + Math.floor(entry.Species.fishWidth / 2),
@@ -101,16 +107,26 @@ export default class AquariumDemo extends Component {
   };
 
   removeFish = () => {
-    if (this.fish.length === 0) return;
+    if (this.fish.length === 0) {
+      console.warn('Cannot remove fish: tank is already empty');
+      return;
+    }
+    const removed = this.fish[this.fish.length - 1]!;
     this.fish = this.fish.slice(0, -1);
+    console.log(
+      `Removed ${removed.Species.speciesName} (${removed.palette.name}) from tank (${this.fish.length} remaining)`,
+    );
   };
 
   clearFish = () => {
     if (this.fish.length === 0) return;
+    const count = this.fish.length;
     this.fish = [];
+    console.warn(`Cleared all ${count} fish from tank`);
   };
 
   restock = () => {
+    console.info('Restocking tank with a fresh school');
     const fresh = createSchoolForTank(this.tankWidth, this.tankHeight, {
       startId: this.nextFishId,
     });
@@ -181,14 +197,6 @@ export default class AquariumDemo extends Component {
     );
   };
 
-  handleTankClick = (x: number, y: number) => {
-    if (this.fish.length < MAX_FISH) {
-      this.addFish(x, y);
-    } else {
-      this.spawnBubbleBurst(4, x, y);
-    }
-  };
-
   handleKey = (key: KeyEvent) => {
     if (key.ctrl || key.meta) return;
 
@@ -216,7 +224,9 @@ export default class AquariumDemo extends Component {
       this.removeFish();
     } else if (name === 'space') {
       this.paused = !this.paused;
+      console.info(this.paused ? 'Aquarium paused' : 'Aquarium resumed');
     } else if (name === 'b') {
+      console.debug('Released a burst of 5 bubbles');
       this.spawnBubbleBurst(5);
     } else if (name === 'r') {
       this.restock();
@@ -259,7 +269,6 @@ export default class AquariumDemo extends Component {
         @height={{this.tankHeight}}
         @paused={{this.paused}}
         @onTankResize={{this.handleTankResize}}
-        @onTankClick={{this.handleTankClick}}
         @onBubble={{this.spawnBubble}}
         @onBubblePop={{this.handleBubblePop}}
         @style={{hash flexGrow=1 width="100%"}}
