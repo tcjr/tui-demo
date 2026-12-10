@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ManualClock } from '@opentui/core/testing';
+import { Box } from 'opentui-ember';
 import { testRender } from 'opentui-ember/test-utils';
-import Spinner from '../../src/components/spinner.gts';
+import Spinner, { createSplitFrames } from '../../src/components/spinner.gts';
 
 const frames = ['alpha', 'bravo', 'charlie'];
 
@@ -48,6 +49,40 @@ test('renders a named cli-spinner', async () => {
     await setup.renderOnce();
     // The "line" spinner's frames are - \ | /
     assert.match(setup.captureCharFrame(), /[-\\|/]/);
+  } finally {
+    await setup.dispose();
+  }
+});
+
+const splitFrames = createSplitFrames('ab   ');
+
+const CenteredSplitSpinner = <template>
+  <Box @width={{15}} @alignItems="center">
+    <Spinner @frames={{splitFrames}} @interval={{50}} />
+  </Box>
+</template>;
+
+test('preserves leading, trailing, and consecutive spaces in spinner frames', async () => {
+  const clock = new ManualClock();
+  const setup = await testRender(CenteredSplitSpinner, {
+    width: 15,
+    height: 1,
+    clock,
+  });
+
+  try {
+    // Every frame in createSplitFrames('ab   ') is 5 columns wide, so centered
+    // in a 15-col box it always starts at column 5.
+    for (const expected of splitFrames.slice(0, 7)) {
+      await setup.renderOnce();
+      const line = setup.captureCharFrame().split('\n')[0]!;
+      assert.equal(line.slice(5, 10), expected);
+
+      clock.advance(50);
+      await setup.settled();
+      await setup.renderOnce();
+      await setup.settled();
+    }
   } finally {
     await setup.dispose();
   }
