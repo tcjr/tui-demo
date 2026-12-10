@@ -34,7 +34,7 @@ export default class Puffer extends FishComponent {
       this.puffRemaining = Math.max(0, this.puffRemaining - dt);
       if (this.puffRemaining === 0) {
         this.puffed = false;
-        console.debug('Puffer calmed down and deflated');
+        console.log('Puffer calmed down and deflated');
       }
     }
     super.stepMovement(dt);

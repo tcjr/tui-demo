@@ -238,7 +238,7 @@ export function refitFishEntriesForTank(
   });
 
   if (downscaledCount > 0) {
-    console.warn(
+    console.log(
       `Tank shrunk to ${width}x${height}; downscaled ${downscaledCount} oversized fish to ${largestFitting.speciesName}`,
     );
   }
@@ -351,7 +351,7 @@ export function generateTankScenery(
     });
   }
 
-  console.debug(
+  console.log(
     `Generated scenery for ${width}x${height} tank (${seaweed.length} kelp strands, ${seabed.length} seabed features)`,
   );
 
@@ -438,7 +438,7 @@ export default class Aquarium extends Component<AquariumSignature> {
       height > 0 &&
       (width !== this.args.width || height !== this.args.height)
     ) {
-      console.info(
+      console.log(
         `Tank resized from ${this.args.width}x${this.args.height} to ${width}x${height}`,
       );
       this.args.onTankResize?.(width, height);

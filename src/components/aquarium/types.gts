@@ -161,8 +161,13 @@ export function getTankLayout(width: number, height: number): TankLayout {
   };
 }
 
-/** Scales the default starting fish population to screen real estate. */
+/**
+ * Scales the default starting fish population to screen real estate.  Floor is 4 which aligns
+ * with `createSchoolForTank`, which seeds indices `0..tiers.length - 1` with one guaranteed
+ * fish per unlocked size tier (up to 4 tiers: tiny, small, medium, large).
+ * Ceiling is arbitrarily 10.
+ */
 export function defaultFishCountForTank(width: number, height: number): number {
   const area = Math.max(1, Math.floor(width)) * Math.max(1, Math.floor(height));
-  return clamp(Math.round(area / 320), 4, 14);
+  return clamp(Math.round(area / 320), 4, 10);
 }

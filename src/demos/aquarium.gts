@@ -122,11 +122,11 @@ export default class AquariumDemo extends Component {
     if (this.fish.length === 0) return;
     const count = this.fish.length;
     this.fish = [];
-    console.warn(`Cleared all ${count} fish from tank`);
+    console.log(`Cleared all ${count} fish from tank`);
   };
 
   restock = () => {
-    console.info('Restocking tank with a fresh school');
+    console.log('Restocking tank with a fresh school');
     const fresh = createSchoolForTank(this.tankWidth, this.tankHeight, {
       startId: this.nextFishId,
     });
@@ -224,9 +224,9 @@ export default class AquariumDemo extends Component {
       this.removeFish();
     } else if (name === 'space') {
       this.paused = !this.paused;
-      console.info(this.paused ? 'Aquarium paused' : 'Aquarium resumed');
+      console.log(this.paused ? 'Aquarium paused' : 'Aquarium resumed');
     } else if (name === 'b') {
-      console.debug('Released a burst of 5 bubbles');
+      console.log('Released a burst of 5 bubbles');
       this.spawnBubbleBurst(5);
     } else if (name === 'r') {
       this.restock();
