@@ -17,6 +17,7 @@ import ColorPickerDemo from './demos/color-picker.gts';
 import CounterDemo from './demos/counter.gts';
 import GradientDemo from './demos/gradients.gts';
 import MinesweeperDemo from './demos/minesweeper.gts';
+import PomodoroDemo from './demos/pomodoro.gts';
 import QrDemo from './demos/qr.gts';
 import SpinnerDemo from './demos/spinners.gts';
 
@@ -54,6 +55,13 @@ export const DEMOS: readonly DemoEntry[] = [
     description:
       'Classic minesweeper with keyboard navigation, flood-fill reveal, and flagging.',
     component: MinesweeperDemo,
+  },
+  {
+    id: 'pomodoro',
+    name: 'Pomodoro Timer',
+    description:
+      'Focus/break interval timer with OpenTUI AsciiFont digits, a progress bar, and session counters. Live ticking without layout jitter.',
+    component: PomodoroDemo,
   },
   {
     id: 'qr',
