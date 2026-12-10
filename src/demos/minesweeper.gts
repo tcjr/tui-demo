@@ -110,7 +110,7 @@ class MinesweeperCell extends Component<MinesweeperCellSignature> {
 
   <template>
     <Box @width={{3}} @height={{1}} @backgroundColor={{this.bg}} ...attributes>
-      <Text @fg={{this.fg}}>{{this.label}}</Text>
+      <Text @fg={{this.fg}} @whiteSpace="pre">{{this.label}}</Text>
     </Box>
   </template>
 }
@@ -376,14 +376,19 @@ export default class MinesweeperDemo extends Component<MinesweeperDemoSignature>
       @style={{hash flexDirection="column" padding=1 gap=1 width="100%"}}
       {{onKey this.handleKey}}
     >
-      {{! prettier-ignore }}
       <Text>
-        <B>Minesweeper</B> <Span @fg="#94a3b8">· {{this.rows}}×{{this.cols}} · {{this.mineCount}} mines</Span>
+        <B>Minesweeper</B>
+        <Span @fg="#94a3b8">·
+          {{this.rows}}×{{this.cols}}
+          ·
+          {{this.mineCount}}
+          mines</Span>
       </Text>
 
-      {{! prettier-ignore }}
       <Text>
-        <Span @fg="#facc15">Mines: {{this.minesRemaining}}</Span> <Span @fg="#475569">·</Span> <Span @fg={{this.statusColor}}><B>{{this.statusText}}</B></Span>
+        <Span @fg="#facc15">Mines: {{this.minesRemaining}}</Span>
+        <Span @fg="#475569">·</Span>
+        <Span @fg={{this.statusColor}}><B>{{this.statusText}}</B></Span>
       </Text>
 
       <Box
@@ -408,9 +413,15 @@ export default class MinesweeperDemo extends Component<MinesweeperDemoSignature>
         {{/each}}
       </Box>
 
-      {{! prettier-ignore }}
       <Text @fg="#94a3b8">
-        <Span @fg="#38bdf8">↑↓←→/hjkl/wasd</Span> move · <Span @fg="#38bdf8">space/enter</Span> reveal · <Span @fg="#38bdf8">f</Span> flag · <Span @fg="#38bdf8">r</Span> restart
+        <Span @fg="#38bdf8">↑↓←→/hjkl/wasd</Span>
+        move ·
+        <Span @fg="#38bdf8">space/enter</Span>
+        reveal ·
+        <Span @fg="#38bdf8">f</Span>
+        flag ·
+        <Span @fg="#38bdf8">r</Span>
+        restart
       </Text>
     </Box>
   </template>
