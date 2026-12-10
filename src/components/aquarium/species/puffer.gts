@@ -60,33 +60,33 @@ export default class Puffer extends FishComponent {
       {{#if this.puffed}}
         {{#if this.isFacingRight}}
           {{! prettier-ignore }}
-          <Text @paddingLeft={{2}} @fg={{@palette.body}}><Span @fg={{@palette.accent}}>*</Span>.---.<Span @fg={{@palette.accent}}>*</Span></Text>
+          <Text @paddingLeft={{2}} @fg={{@palette.body}} @whiteSpace="pre"><Span @fg={{@palette.accent}}>*</Span>.---.<Span @fg={{@palette.accent}}>*</Span></Text>
           {{! prettier-ignore }}
-          <Text @fg={{@palette.body}}><Span @fg={{@palette.accent}}>{{this.rightTail}}*</Span>( <Span @fg={{@palette.accent}}>o</Span> <Span @fg={{@palette.eye}}>°</Span>)<Span @fg={{@palette.accent}}>*</Span></Text>
+          <Text @fg={{@palette.body}} @whiteSpace="pre"><Span @fg={{@palette.accent}}>{{this.rightTail}}*</Span>( <Span @fg={{@palette.accent}}>o</Span> <Span @fg={{@palette.eye}}>°</Span>)<Span @fg={{@palette.accent}}>*</Span></Text>
           {{! prettier-ignore }}
-          <Text @paddingLeft={{2}} @fg={{@palette.body}}><Span @fg={{@palette.accent}}>*</Span>`---'<Span @fg={{@palette.accent}}>*</Span></Text>
+          <Text @paddingLeft={{2}} @fg={{@palette.body}} @whiteSpace="pre"><Span @fg={{@palette.accent}}>*</Span>`---'<Span @fg={{@palette.accent}}>*</Span></Text>
         {{else}}
           {{! prettier-ignore }}
-          <Text @fg={{@palette.body}}><Span @fg={{@palette.accent}}>*</Span>.---.<Span @fg={{@palette.accent}}>*</Span></Text>
+          <Text @fg={{@palette.body}} @whiteSpace="pre"><Span @fg={{@palette.accent}}>*</Span>.---.<Span @fg={{@palette.accent}}>*</Span></Text>
           {{! prettier-ignore }}
-          <Text @fg={{@palette.body}}><Span @fg={{@palette.accent}}>*</Span>(<Span @fg={{@palette.eye}}>°</Span> <Span @fg={{@palette.accent}}>o</Span> )<Span @fg={{@palette.accent}}>*{{this.leftTail}}</Span></Text>
+          <Text @fg={{@palette.body}} @whiteSpace="pre"><Span @fg={{@palette.accent}}>*</Span>(<Span @fg={{@palette.eye}}>°</Span> <Span @fg={{@palette.accent}}>o</Span> )<Span @fg={{@palette.accent}}>*{{this.leftTail}}</Span></Text>
           {{! prettier-ignore }}
-          <Text @fg={{@palette.body}}><Span @fg={{@palette.accent}}>*</Span>`---'<Span @fg={{@palette.accent}}>*</Span></Text>
+          <Text @fg={{@palette.body}} @whiteSpace="pre"><Span @fg={{@palette.accent}}>*</Span>`---'<Span @fg={{@palette.accent}}>*</Span></Text>
         {{/if}}
       {{else if this.isFacingRight}}
         {{! prettier-ignore }}
-        <Text @paddingLeft={{3}} @fg={{@palette.body}}>.---.</Text>
+        <Text @paddingLeft={{3}} @fg={{@palette.body}} @whiteSpace="pre">.---.</Text>
         {{! prettier-ignore }}
-        <Text @fg={{@palette.body}}><Span @fg={{@palette.accent}}>{{this.rightTail}}=</Span>( <Span @fg={{@palette.accent}}>~</Span>  <Span @fg={{@palette.eye}}>°</Span>&gt;</Text>
+        <Text @fg={{@palette.body}} @whiteSpace="pre"><Span @fg={{@palette.accent}}>{{this.rightTail}}=</Span>( <Span @fg={{@palette.accent}}>~</Span>  <Span @fg={{@palette.eye}}>°</Span>&gt;</Text>
         {{! prettier-ignore }}
-        <Text @paddingLeft={{3}} @fg={{@palette.body}}>`---'</Text>
+        <Text @paddingLeft={{3}} @fg={{@palette.body}} @whiteSpace="pre">`---'</Text>
       {{else}}
         {{! prettier-ignore }}
-        <Text @paddingLeft={{1}} @fg={{@palette.body}}>.---.</Text>
+        <Text @paddingLeft={{1}} @fg={{@palette.body}} @whiteSpace="pre">.---.</Text>
         {{! prettier-ignore }}
-        <Text @fg={{@palette.body}}>&lt;<Span @fg={{@palette.eye}}>°</Span>  <Span @fg={{@palette.accent}}>~</Span> )<Span @fg={{@palette.accent}}>={{this.leftTail}}</Span></Text>
+        <Text @fg={{@palette.body}} @whiteSpace="pre">&lt;<Span @fg={{@palette.eye}}>°</Span>  <Span @fg={{@palette.accent}}>~</Span> )<Span @fg={{@palette.accent}}>={{this.leftTail}}</Span></Text>
         {{! prettier-ignore }}
-        <Text @paddingLeft={{1}} @fg={{@palette.body}}>`---'</Text>
+        <Text @paddingLeft={{1}} @fg={{@palette.body}} @whiteSpace="pre">`---'</Text>
       {{/if}}
     </FishSprite>
   </template>

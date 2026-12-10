@@ -255,10 +255,27 @@ export default class AquariumDemo extends Component {
             paddingX=1
           }}
         >
-          {{! prettier-ignore }}
-          <Text @fg="#e2e8f0"><B>Aquarium</B><Span @fg="#7dd3fc"> · {{this.fishLabel}}</Span>{{#if this.paused}}<Span @fg="#fbbf24"> · paused</Span>{{/if}}</Text>
-          {{! prettier-ignore }}
-          <Text @fg="#94a3b8"><Span @fg="#38bdf8">a/+</Span> add · <Span @fg="#38bdf8">d/-</Span> rm · <Span @fg="#38bdf8">b</Span> bubbles · <Span @fg="#38bdf8">space</Span> pause · <Span @fg="#38bdf8">r</Span> reset · <Span @fg="#38bdf8">h</Span> hide</Text>
+          <Text @fg="#e2e8f0">
+            <B>Aquarium</B>
+            <Span @fg="#7dd3fc">· {{this.fishLabel}}</Span>
+            {{#if this.paused}}
+              <Span @fg="#fbbf24">· paused</Span>
+            {{/if}}
+          </Text>
+          <Text @fg="#94a3b8">
+            <Span @fg="#38bdf8">a/+</Span>
+            add ·
+            <Span @fg="#38bdf8">d/-</Span>
+            rm ·
+            <Span @fg="#38bdf8">b</Span>
+            bubbles ·
+            <Span @fg="#38bdf8">space</Span>
+            pause ·
+            <Span @fg="#38bdf8">r</Span>
+            reset ·
+            <Span @fg="#38bdf8">h</Span>
+            hide
+          </Text>
         </Box>
       {{/if}}
 

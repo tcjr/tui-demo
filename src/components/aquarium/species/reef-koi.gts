@@ -58,34 +58,34 @@ export default class ReefKoi extends FishComponent {
     >
       {{#if this.isFacingRight}}
         {{! prettier-ignore }}
-        <Text @paddingLeft={{10}} @fg={{@palette.accent}}>___</Text>
+        <Text @paddingLeft={{10}} @fg={{@palette.accent}} @whiteSpace="pre">___</Text>
         {{! prettier-ignore }}
-        <Text @paddingLeft={{6}} @fg={{@palette.body}}>_.-'   `-._</Text>
+        <Text @paddingLeft={{6}} @fg={{@palette.body}} @whiteSpace="pre">_.-'   `-._</Text>
         {{! prettier-ignore }}
-        <Text @fg={{@palette.body}}><Span @fg={{@palette.accent}}>{{this.rightTopTail}}</Span>  .'   <Span @fg={{@palette.accent}}>)))</Span>     `.</Text>
+        <Text @fg={{@palette.body}} @whiteSpace="pre"><Span @fg={{@palette.accent}}>{{this.rightTopTail}}</Span>  .'   <Span @fg={{@palette.accent}}>)))</Span>     `.</Text>
         {{! prettier-ignore }}
-        <Text @fg={{@palette.body}}><Span @fg={{@palette.accent}}>{{this.rightMidUpperTail}}</Span>    <Span @fg={{@palette.accent}}>)))))</Span>   <Span @fg={{@palette.eye}}>°</Span>  \</Text>
+        <Text @fg={{@palette.body}} @whiteSpace="pre"><Span @fg={{@palette.accent}}>{{this.rightMidUpperTail}}</Span>    <Span @fg={{@palette.accent}}>)))))</Span>   <Span @fg={{@palette.eye}}>°</Span>  \</Text>
         {{! prettier-ignore }}
-        <Text @fg={{@palette.body}}><Span @fg={{@palette.accent}}>{{this.rightMidLowerTail}}</Span>    <Span @fg={{@palette.accent}}>)))))</Span>    __/</Text>
+        <Text @fg={{@palette.body}} @whiteSpace="pre"><Span @fg={{@palette.accent}}>{{this.rightMidLowerTail}}</Span>    <Span @fg={{@palette.accent}}>)))))</Span>    __/</Text>
         {{! prettier-ignore }}
-        <Text @fg={{@palette.body}}><Span @fg={{@palette.accent}}>{{this.rightBotTail}}</Span>  `._  <Span @fg={{@palette.accent}}>)))</Span>   .'</Text>
+        <Text @fg={{@palette.body}} @whiteSpace="pre"><Span @fg={{@palette.accent}}>{{this.rightBotTail}}</Span>  `._  <Span @fg={{@palette.accent}}>)))</Span>   .'</Text>
         {{! prettier-ignore }}
-        <Text @paddingLeft={{7}} @fg={{@palette.body}}>`-.__.-'</Text>
+        <Text @paddingLeft={{7}} @fg={{@palette.body}} @whiteSpace="pre">`-.__.-'</Text>
       {{else}}
         {{! prettier-ignore }}
-        <Text @paddingLeft={{9}} @fg={{@palette.accent}}>___</Text>
+        <Text @paddingLeft={{9}} @fg={{@palette.accent}} @whiteSpace="pre">___</Text>
         {{! prettier-ignore }}
-        <Text @paddingLeft={{5}} @fg={{@palette.body}}>_.-'   `-._</Text>
+        <Text @paddingLeft={{5}} @fg={{@palette.body}} @whiteSpace="pre">_.-'   `-._</Text>
         {{! prettier-ignore }}
-        <Text @paddingLeft={{3}} @fg={{@palette.body}}>.'     <Span @fg={{@palette.accent}}>(((</Span>   `.  <Span @fg={{@palette.accent}}>{{this.leftTopTail}}</Span></Text>
+        <Text @paddingLeft={{3}} @fg={{@palette.body}} @whiteSpace="pre">.'     <Span @fg={{@palette.accent}}>(((</Span>   `.  <Span @fg={{@palette.accent}}>{{this.leftTopTail}}</Span></Text>
         {{! prettier-ignore }}
-        <Text @paddingLeft={{2}} @fg={{@palette.body}}>/  <Span @fg={{@palette.eye}}>°</Span>   <Span @fg={{@palette.accent}}>(((((</Span>    <Span @fg={{@palette.accent}}>{{this.leftMidUpperTail}}</Span></Text>
+        <Text @paddingLeft={{2}} @fg={{@palette.body}} @whiteSpace="pre">/  <Span @fg={{@palette.eye}}>°</Span>   <Span @fg={{@palette.accent}}>(((((</Span>    <Span @fg={{@palette.accent}}>{{this.leftMidUpperTail}}</Span></Text>
         {{! prettier-ignore }}
-        <Text @paddingLeft={{2}} @fg={{@palette.body}}>\__    <Span @fg={{@palette.accent}}>(((((</Span>    <Span @fg={{@palette.accent}}>{{this.leftMidLowerTail}}</Span></Text>
+        <Text @paddingLeft={{2}} @fg={{@palette.body}} @whiteSpace="pre">\__    <Span @fg={{@palette.accent}}>(((((</Span>    <Span @fg={{@palette.accent}}>{{this.leftMidLowerTail}}</Span></Text>
         {{! prettier-ignore }}
-        <Text @paddingLeft={{5}} @fg={{@palette.body}}>`.   <Span @fg={{@palette.accent}}>(((</Span>  _.'  <Span @fg={{@palette.accent}}>{{this.leftBotTail}}</Span></Text>
+        <Text @paddingLeft={{5}} @fg={{@palette.body}} @whiteSpace="pre">`.   <Span @fg={{@palette.accent}}>(((</Span>  _.'  <Span @fg={{@palette.accent}}>{{this.leftBotTail}}</Span></Text>
         {{! prettier-ignore }}
-        <Text @paddingLeft={{7}} @fg={{@palette.body}}>`-.__.-'</Text>
+        <Text @paddingLeft={{7}} @fg={{@palette.body}} @whiteSpace="pre">`-.__.-'</Text>
       {{/if}}
     </FishSprite>
   </template>

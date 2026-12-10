@@ -16,8 +16,10 @@ import Aquarium, {
   defaultFishCountForTank,
   getAvailableSizeTiers,
   refitFishEntriesForTank,
+  type FishSpeciesClass,
 } from '../../src/components/aquarium.gts';
 import Bubble from '../../src/components/aquarium/bubble.gts';
+import WaterSurface from '../../src/components/aquarium/water-surface.gts';
 
 function makeDeterministicRng(seed = 42): () => number {
   let state = seed >>> 0;
@@ -72,17 +74,104 @@ test('refitFishEntriesForTank downscales oversized species when tank shrinks', (
   assert.equal(refit[1]!.Species, Minnow);
 });
 
-test('every fish species component renders in both right and left orientations', async () => {
+function extractSpriteRows(frame: string, leftCol: number): string[] {
+  return frame
+    .split('\n')
+    .filter((line) => line.trim().length > 0)
+    .map((line) => line.slice(leftCol).trimEnd());
+}
+
+const EXPECTED_FISH_SPRITES = new Map<
+  (typeof FISH_SPECIES)[number],
+  { right: string[]; left: string[] }
+>([
+  [
+    Minnow,
+    {
+      right: ['><((°>'],
+      left: ['<°))><'],
+    },
+  ],
+  [
+    NeonDart,
+    {
+      right: ['>=*°>'],
+      left: ['<°*=<'],
+    },
+  ],
+  [
+    Clownfish,
+    {
+      right: ['   _.--.', '>=(  ))°>', "   `-^-'"],
+      left: [' .--._', '<°((  )=<', " `-^-'"],
+    },
+  ],
+  [
+    Puffer,
+    {
+      right: ['   .---.', '>=( ~  °>', "   `---'"],
+      left: [' .---.', '<°  ~ )=<', " `---'"],
+    },
+  ],
+  [
+    RegalTang,
+    {
+      right: [
+        '      _.-._',
+        '  |\\ /  )))`.',
+        '  | X   ))) °>',
+        "  |/ \\  ))).'",
+        "      `-^-'",
+      ],
+      left: [
+        '    _.-._',
+        "  .'(((  \\ /|",
+        ' <° (((   X |',
+        '  `.(((  / \\|',
+        "    `-^-'",
+      ],
+    },
+  ],
+  [
+    ReefKoi,
+    {
+      right: [
+        '          ___',
+        "      _.-'   `-._",
+        "|\\  .'   )))     `.",
+        '| \\/    )))))   °  \\',
+        '| /\\    )))))    __/',
+        "|/  `._  )))   .'",
+        "       `-.__.-'",
+      ],
+      left: [
+        '         ___',
+        "     _.-'   `-._",
+        "   .'     (((   `.  /|",
+        '  /  °   (((((    \\/ |',
+        '  \\__    (((((    /\\ |',
+        "     `.   (((  _.'  \\|",
+        "       `-.__.-'",
+      ],
+    },
+  ],
+]);
+
+test('every fish species component renders exact whitespace-preserved sprites in both orientations', async () => {
   const palette = FISH_PALETTES[0]!;
+  const initialX = 10;
 
   for (const Species of FISH_SPECIES) {
+    const expected = EXPECTED_FISH_SPRITES.get(Species);
+    assert.ok(expected, `missing expected sprite for ${Species.speciesName}`);
+
     for (const direction of [1, -1] as const) {
       const Harness = <template>
         <Species
           @palette={{palette}}
           @tankWidth={{80}}
           @tankHeight={{24}}
-          @initialX={{10}}
+          @initialX={{initialX}}
           @initialY={{5}}
           @initialDirection={{direction}}
           @paused={{true}}
@@ -92,16 +181,118 @@ test('every fish species component renders in both right and left orientations',
       const setup = await testRender(Harness, { width: 80, height: 24 });
       try {
         await setup.renderOnce();
-        const frame = setup.captureCharFrame();
-        assert.match(
-          frame,
-          /°/,
-          `${Species.speciesName} (dir=${direction}) renders eye glyph`,
+        const rows = extractSpriteRows(setup.captureCharFrame(), initialX);
+        assert.deepEqual(
+          rows,
+          direction === 1 ? expected.right : expected.left,
+          `${Species.speciesName} (dir=${direction}) preserves spaces and alignment`,
         );
       } finally {
         await setup.dispose();
       }
     }
+  }
+});
+
+test('RegalTang and ReefKoi preserve leading tail spaces on alternate tail frames', async () => {
+  const palette = FISH_PALETTES[0]!;
+  const initialX = 10;
+
+  const cases: { Species: FishSpeciesClass; expectedAltRight: string[] }[] = [
+    {
+      Species: RegalTang,
+      expectedAltRight: [
+        '      _.-._',
+        '  (\\ /  )))`.',
+        '   )X   ))) °>',
+        "  (/ \\  ))).'",
+        "      `-^-'",
+      ],
+    },
+    {
+      Species: ReefKoi,
+      expectedAltRight: [
+        '          ___',
+        "      _.-'   `-._",
+        "(\\  .'   )))     `.",
+        ' )\\/    )))))   °  \\',
+        ' )/\\    )))))    __/',
+        "(/  `._  )))   .'",
+        "       `-.__.-'",
+      ],
+    },
+  ];
+
+  for (const { Species, expectedAltRight } of cases) {
+    const clock = new ManualClock();
+    const Harness = <template>
+      <Species
+        @palette={{palette}}
+        @tankWidth={{80}}
+        @tankHeight={{24}}
+        @initialX={{initialX}}
+        @initialY={{5}}
+        @initialDirection={{1}}
+        @speed={{0}}
+        @fps={{20}}
+      />
+    </template>;
+
+    const setup = await testRender(Harness, { width: 80, height: 24, clock });
+    try {
+      await setup.renderOnce();
+      const initialRows = extractSpriteRows(setup.captureCharFrame(), initialX);
+
+      let altRows: string[] | undefined;
+      for (let i = 0; i < 40; i++) {
+        clock.advance(50);
+        await setup.settled();
+        await setup.renderOnce();
+        const candidate = extractSpriteRows(setup.captureCharFrame(), initialX);
+        if (candidate.join('\n') !== initialRows.join('\n')) {
+          altRows = candidate;
+          break;
+        }
+      }
+
+      assert.deepEqual(
+        altRows,
+        expectedAltRight,
+        `${Species.speciesName} keeps leading tail spaces aligned on alt frame`,
+      );
+    } finally {
+      await setup.dispose();
+    }
+  }
+});
+
+test('WaterSurface preserves leading and trailing spaces across all wave shifts', async () => {
+  const clock = new ManualClock();
+  const Harness = <template><WaterSurface @width={{16}} /></template>;
+
+  const setup = await testRender(Harness, { width: 16, height: 2, clock });
+  const pattern = '~≈∼~ ~∼≈';
+
+  try {
+    for (let shift = 0; shift < pattern.length; shift++) {
+      await setup.renderOnce();
+      const line = setup.captureCharFrame().split('\n')[0]!;
+      const expected = Array.from(
+        { length: 16 },
+        (_, col) => pattern[(col + shift) % pattern.length],
+      ).join('');
+      assert.equal(
+        line,
+        expected,
+        `wave row matches exact pattern at shift=${shift}`,
+      );
+
+      // WaterSurface ticks at 3 fps (~333ms per frame).
+      clock.advance(340);
+      await setup.settled();
+    }
+  } finally {
+    await setup.dispose();
   }
 });
 

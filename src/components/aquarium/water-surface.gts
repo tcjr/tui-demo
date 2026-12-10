@@ -56,7 +56,7 @@ export default class WaterSurface extends Component<WaterSurfaceSignature> {
       @style={{hash height=1 width="100%"}}
     >
       <AnimationTick @fps={{this.fps}} @onTick={{this.advance}} />
-      <Text>
+      <Text @whiteSpace="pre">
         {{~#each this.segments as |seg|~}}
           <Span @fg={{if seg.light "#7dd3fc" "#38bdf8"}}>{{seg.text}}</Span>
         {{~/each~}}
