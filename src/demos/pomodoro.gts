@@ -281,9 +281,10 @@ export default class PomodoroDemo extends Component<PomodoroSignature> {
           }}
         >
           <Text @fg={{this.phase.color}}><B>{{this.phase.label}}</B></Text>
-          <Text @fg={{if this.running "#e2e8f0" DIM_COLOR}}>
-            {{this.status}}
-          </Text>
+          <Text
+            @fg={{if this.running "#e2e8f0" DIM_COLOR}}
+            @whiteSpace="pre"
+          >{{this.status}}</Text>
         </Box>
 
         <AsciiFont
@@ -303,7 +304,7 @@ export default class PomodoroDemo extends Component<PomodoroSignature> {
               @style={{hash width=this.barWidth height=1}}
             />
           </Box>
-          <Text @fg={{DIM_COLOR}}>{{this.percent}}</Text>
+          <Text @fg={{DIM_COLOR}} @whiteSpace="pre">{{this.percent}}</Text>
         </Box>
 
         <Box
@@ -313,15 +314,36 @@ export default class PomodoroDemo extends Component<PomodoroSignature> {
             width=this.width
           }}
         >
-          {{! prettier-ignore }}
-          <Text>{{#each this.dots as |dot|}}<Span @fg={{dot.color}}>{{dot.char}} </Span>{{/each}}<Span @fg={{DIM_COLOR}}>session {{this.sessionNumber}}/{{this.sessionsPerRound}} · round {{this.round}}</Span></Text>
-          {{! prettier-ignore }}
-          <Text @fg={{DIM_COLOR}}>completed <Span @fg="#e2e8f0">{{this.completedFocus}}</Span> · focused <Span @fg="#e2e8f0">{{this.focusTime}}</Span></Text>
+          <Text>
+            {{#each this.dots as |dot|}}
+              <Span @fg={{dot.color}}>{{dot.char}}
+              </Span>
+            {{/each}}<Span @fg={{DIM_COLOR}}>session
+              {{this.sessionNumber}}/{{this.sessionsPerRound}}
+              · round
+              {{this.round}}</Span>
+          </Text>
+          <Text @fg={{DIM_COLOR}}>
+            completed
+            <Span @fg="#e2e8f0">{{this.completedFocus}}</Span>
+            · focused
+            <Span @fg="#e2e8f0">{{this.focusTime}}</Span>
+          </Text>
         </Box>
       </Box>
 
-      {{! prettier-ignore }}
-      <Text @fg={{DIM_COLOR}}><Span @fg="#94a3b8">space</Span> pause/resume · <Span @fg="#94a3b8">r</Span> reset · <Span @fg="#94a3b8">R</Span> reset all · <Span @fg="#94a3b8">n</Span> next · <Span @fg="#94a3b8">f</Span> fast ×{{FAST_SPEED}}</Text>
+      <Text @fg={{DIM_COLOR}}>
+        <Span @fg="#94a3b8">space</Span>
+        pause/resume ·
+        <Span @fg="#94a3b8">r</Span>
+        reset ·
+        <Span @fg="#94a3b8">R</Span>
+        reset all ·
+        <Span @fg="#94a3b8">n</Span>
+        next ·
+        <Span @fg="#94a3b8">f</Span>
+        fast ×{{FAST_SPEED}}
+      </Text>
     </Box>
   </template>
 }
