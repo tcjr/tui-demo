@@ -357,9 +357,7 @@ export default class ColorPicker extends Component<ColorPickerSignature> {
       @paddingX={{1}}
       ...attributes
     >
-      <Box
-        @style={{hash flexDirection="row" justifyContent="space-between" gap=2}}
-      >
+      <Box @flexDirection="row" @justifyContent="space-between" @gap={{2}}>
         <Text>
           {{#if @label}}
             <B>{{@label}}</B>
@@ -373,50 +371,56 @@ export default class ColorPicker extends Component<ColorPickerSignature> {
         {{/if}}
       </Box>
 
-      <Box @style={{hash flexDirection="row" gap=1}}>
-        <Text @fg={{if (this.isChannelActive "h") "#38bdf8" "#94a3b8"}}>
-          {{if (this.isChannelActive "h") "▶" " "}}H
-        </Text>
+      <Box @flexDirection="row" @gap={{1}}>
+        <Text
+          @fg={{if (this.isChannelActive "h") "#38bdf8" "#94a3b8"}}
+          @whiteSpace="pre"
+        >{{if (this.isChannelActive "h") "▶" " "}}H</Text>
         <Box
-          @style={{hash width=this.trackWidth height=1}}
+          @width={{this.trackWidth}}
+          @height={{1}}
           {{on "mousedown" (fn this.handleTrackPointer "h")}}
           {{on "mousedrag" (fn this.handleTrackPointer "h")}}
         >
           <Text @content={{this.hueTrack}} />
         </Box>
-        <Text @fg="#cbd5e1">{{this.hueDisplay}}</Text>
+        <Text @fg="#cbd5e1" @whiteSpace="pre">{{this.hueDisplay}}</Text>
       </Box>
 
-      <Box @style={{hash flexDirection="row" gap=1}}>
-        <Text @fg={{if (this.isChannelActive "s") "#38bdf8" "#94a3b8"}}>
-          {{if (this.isChannelActive "s") "▶" " "}}S
-        </Text>
+      <Box @flexDirection="row" @gap={{1}}>
+        <Text
+          @fg={{if (this.isChannelActive "s") "#38bdf8" "#94a3b8"}}
+          @whiteSpace="pre"
+        >{{if (this.isChannelActive "s") "▶" " "}}S</Text>
         <Box
-          @style={{hash width=this.trackWidth height=1}}
+          @width={{this.trackWidth}}
+          @height={{1}}
           {{on "mousedown" (fn this.handleTrackPointer "s")}}
           {{on "mousedrag" (fn this.handleTrackPointer "s")}}
         >
           <Text @content={{this.satTrack}} />
         </Box>
-        <Text @fg="#cbd5e1">{{this.satDisplay}}</Text>
+        <Text @fg="#cbd5e1" @whiteSpace="pre">{{this.satDisplay}}</Text>
       </Box>
 
-      <Box @style={{hash flexDirection="row" gap=1}}>
-        <Text @fg={{if (this.isChannelActive "l") "#38bdf8" "#94a3b8"}}>
-          {{if (this.isChannelActive "l") "▶" " "}}L
-        </Text>
+      <Box @flexDirection="row" @gap={{1}}>
+        <Text
+          @fg={{if (this.isChannelActive "l") "#38bdf8" "#94a3b8"}}
+          @whiteSpace="pre"
+        >{{if (this.isChannelActive "l") "▶" " "}}L</Text>
         <Box
-          @style={{hash width=this.trackWidth height=1}}
+          @width={{this.trackWidth}}
+          @height={{1}}
           {{on "mousedown" (fn this.handleTrackPointer "l")}}
           {{on "mousedrag" (fn this.handleTrackPointer "l")}}
         >
           <Text @content={{this.lightTrack}} />
         </Box>
-        <Text @fg="#cbd5e1">{{this.lightDisplay}}</Text>
+        <Text @fg="#cbd5e1" @whiteSpace="pre">{{this.lightDisplay}}</Text>
       </Box>
 
       {{#if this.swatches.length}}
-        <Box @style={{hash flexDirection="row" gap=1 marginTop=1}}>
+        <Box @flexDirection="row" @gap={{1}} @marginTop={{1}}>
           {{#each this.swatches as |swatch|}}
             <Box {{on "mousedown" (fn this.handleSelectSwatch swatch)}}>
               <Text @fg={{swatch}}>

@@ -52,9 +52,9 @@ async function renderList(state: State, height = 10) {
           {{on "select" this.onSelect}}
           as |fruit selected|
         >
-          {{! prettier-ignore }}
           <Text>
-            <Span @fg={{fruit.color}}>●</Span> {{fruit.name}}{{if selected " <"}}
+            <Span @fg={{fruit.color}}>●</Span>
+            {{fruit.name}}{{if selected " <"}}
           </Text>
         </SelectList>
       </Box>
