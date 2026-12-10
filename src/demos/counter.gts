@@ -17,7 +17,10 @@ export default class App extends Component {
   <template>
     <Box
       @flexDirection="column"
-      @style={{hash border=true padding=1 width=44 height=7}}
+      @border={{true}}
+      @padding={{1}}
+      @width={{44}}
+      @height={{7}}
       {{onKey this.handleKey}}
     >
       <Text><B>OpenTUI + Ember (Node + pnpm)</B></Text>

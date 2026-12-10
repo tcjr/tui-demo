@@ -74,12 +74,14 @@ export default class GradientDemo extends Component {
 
   <template>
     <DebugOverlay />
-    <Box @style={{hash flexDirection="column" width="100%" height="100%"}}>
+    <Box @flexDirection="column" @width="100%" @height="100%">
       <Box
         @backgroundColor="#1e293b"
         @border={{HEADER_BORDER}}
         @borderColor="#64748b"
-        @style={{hash flexDirection="column" flexShrink=0 paddingX=1}}
+        @flexDirection="column"
+        @flexShrink={{0}}
+        @paddingX={{1}}
       >
         <Text>
           <B>Gradients</B>
@@ -99,10 +101,8 @@ export default class GradientDemo extends Component {
         </Text>
       </Box>
 
-      <ScrollBox @focused={{true}} @style={{hash flexGrow=1}}>
-        <Box
-          @style={{hash flexDirection="column" padding=1 gap=1 width="100%"}}
-        >
+      <ScrollBox @focused={{true}} @flexGrow={{1}}>
+        <Box @flexDirection="column" @padding={{1}} @gap={{1}} @width="100%">
           <Gradient
             @name={{this.presetName}}
             @angle={{this.angle}}
@@ -113,7 +113,7 @@ export default class GradientDemo extends Component {
             @style={{hash flexDirection="column" paddingX=2 paddingY=1 gap=1}}
           >
             <AsciiFont @text="OPENTUI-Ember" @font="tiny" />
-            <Box @style={{hash flexDirection="row" gap=1}}>
+            <Box @flexDirection="row" @gap={{1}}>
               <Spinner @name="dots" />
               <Text>
                 <B>One 2D gradient</B>
@@ -127,7 +127,7 @@ export default class GradientDemo extends Component {
             <B>Built-in Presets ({{this.presets.length}})</B>
           </Text>
 
-          <Box @style={{hash flexDirection="row" flexWrap="wrap" width="100%"}}>
+          <Box @flexDirection="row" @flexWrap="wrap" @width="100%">
             {{#each this.presets as |preset|}}
               <Gradient
                 @name={{preset}}

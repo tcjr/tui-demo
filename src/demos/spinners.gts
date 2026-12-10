@@ -62,17 +62,19 @@ export default class App extends Component {
 
   <template>
     <DebugOverlay />
-    <Box @style={{hash flexDirection="column" width="100%" height="100%"}}>
+    <Box @flexDirection="column" @width="100%" @height="100%">
       <Box
         @backgroundColor="#1e293b"
         @border={{HEADER_BORDER}}
         @borderColor="#64748b"
-        @style={{hash flexDirection="column" flexShrink=0 paddingX=1}}
+        @flexDirection="column"
+        @flexShrink={{0}}
+        @paddingX={{1}}
       >
         <Text>
           Spinners ({{this.total}}) · scroll with the arrow keys or mouse wheel
         </Text>
-        <Box @style={{hash flexDirection="row" gap=2}}>
+        <Box @flexDirection="row" @gap={{2}}>
           <Text>Color:</Text>
           {{#each this.presets as |preset|}}
             {{! prettier-ignore }}
@@ -82,16 +84,14 @@ export default class App extends Component {
           {{/each}}
         </Box>
       </Box>
-      <ScrollBox @focused={{true}} @style={{hash flexGrow=1}}>
-        <Box @style={{hash flexDirection="row" flexWrap="wrap" width="100%"}}>
+      <ScrollBox @focused={{true}} @flexGrow={{1}}>
+        <Box @flexDirection="row" @flexWrap="wrap" @width="100%">
           {{#each this.names as |name|}}
             <Box
               @border={{true}}
-              @style={{hash
-                flexDirection="column"
-                alignItems="center"
-                width=40
-              }}
+              @flexDirection="column"
+              @alignItems="center"
+              @width={{40}}
             >
               <Spinner @name={{name}} @color={{this.color.value}} />
               <Text>{{name}}</Text>
@@ -100,11 +100,9 @@ export default class App extends Component {
           {{#each this.customs as |custom|}}
             <Box
               @border={{true}}
-              @style={{hash
-                flexDirection="column"
-                alignItems="center"
-                width=40
-              }}
+              @flexDirection="column"
+              @alignItems="center"
+              @width={{40}}
             >
               <Spinner
                 @frames={{custom.frames}}

@@ -13,7 +13,7 @@ export default class ColorPickerDemo extends Component {
 
   <template>
     <DebugOverlay />
-    <Box @style={{hash flexDirection="column" padding=1 gap=1 width="100%"}}>
+    <Box @flexDirection="column" @padding={{1}} @gap={{1}} @width="100%">
       {{! prettier-ignore }}
       <Text>
         <B>Color Picker</B> <Span @fg="#94a3b8">· ↑↓/jk channel · ←→/hl adjust (Shift for larger steps) · Home/End · click/drag tracks or swatches</Span>
@@ -31,10 +31,13 @@ export default class ColorPickerDemo extends Component {
         @border={{true}}
         @borderStyle="rounded"
         @borderColor={{this.color}}
-        @style={{hash flexDirection="row" paddingX=2 paddingY=1 gap=2}}
+        @flexDirection="row"
+        @paddingX={{2}}
+        @paddingY={{1}}
+        @gap={{2}}
       >
-        <Box @backgroundColor={{this.color}} @style={{hash width=8 height=3}} />
-        <Box @style={{hash flexDirection="column" justifyContent="center"}}>
+        <Box @backgroundColor={{this.color}} @width={{8}} @height={{3}} />
+        <Box @flexDirection="column" @justifyContent="center">
           <Text @fg={{this.color}}>
             <B>Selected: {{this.color}}</B>
           </Text>

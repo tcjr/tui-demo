@@ -373,7 +373,10 @@ export default class MinesweeperDemo extends Component<MinesweeperDemoSignature>
   <template>
     <DebugOverlay />
     <Box
-      @style={{hash flexDirection="column" padding=1 gap=1 width="100%"}}
+      @flexDirection="column"
+      @padding={{1}}
+      @gap={{1}}
+      @width="100%"
       {{onKey this.handleKey}}
     >
       <Text>

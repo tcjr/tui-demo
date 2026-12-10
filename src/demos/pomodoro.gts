@@ -250,14 +250,12 @@ export default class PomodoroDemo extends Component<PomodoroSignature> {
 
   <template>
     <Box
-      @style={{hash
-        flexDirection="column"
-        width="100%"
-        height="100%"
-        justifyContent="center"
-        alignItems="center"
-        gap=1
-      }}
+      @flexDirection="column"
+      @width="100%"
+      @height="100%"
+      @justifyContent="center"
+      @alignItems="center"
+      @gap={{1}}
     >
       <Box
         @border={{true}}
@@ -265,20 +263,16 @@ export default class PomodoroDemo extends Component<PomodoroSignature> {
         @borderColor={{this.phase.color}}
         @title=" Pomodoro "
         @titleAlignment="center"
-        @style={{hash
-          flexDirection="column"
-          alignItems="center"
-          paddingX=2
-          paddingY=0
-          gap=1
-        }}
+        @flexDirection="column"
+        @alignItems="center"
+        @paddingX={{2}}
+        @paddingY={{0}}
+        @gap={{1}}
       >
         <Box
-          @style={{hash
-            flexDirection="row"
-            justifyContent="space-between"
-            width=this.width
-          }}
+          @flexDirection="row"
+          @justifyContent="space-between"
+          @width={{this.width}}
         >
           <Text @fg={{this.phase.color}}><B>{{this.phase.label}}</B></Text>
           <Text
@@ -293,26 +287,22 @@ export default class PomodoroDemo extends Component<PomodoroSignature> {
           @color={{this.clockColors}}
         />
 
-        <Box @style={{hash flexDirection="row" gap=2 width=this.width}}>
+        <Box @flexDirection="row" @gap={{2}} @width={{this.width}}>
           <Text @fg={{DIM_COLOR}}>{{this.elapsedLabel}}</Text>
-          <Box
-            @backgroundColor={{TRACK_COLOR}}
-            @style={{hash flexGrow=1 height=1}}
-          >
+          <Box @backgroundColor={{TRACK_COLOR}} @flexGrow={{1}} @height={{1}}>
             <Box
               @backgroundColor={{this.phase.color}}
-              @style={{hash width=this.barWidth height=1}}
+              @width={{this.barWidth}}
+              @height={{1}}
             />
           </Box>
           <Text @fg={{DIM_COLOR}} @whiteSpace="pre">{{this.percent}}</Text>
         </Box>
 
         <Box
-          @style={{hash
-            flexDirection="row"
-            justifyContent="space-between"
-            width=this.width
-          }}
+          @flexDirection="row"
+          @justifyContent="space-between"
+          @width={{this.width}}
         >
           <Text>
             {{#each this.dots as |dot|}}
