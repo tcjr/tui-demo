@@ -21,7 +21,7 @@ importers:
         specifier: ^3.4.0
         version: 3.4.0
       ember-source:
-        specifier: ^7.4.2
+        specifier: 7.4.2
         version: 7.4.2(@glimmer/component@2.2.1)(supports-color@7.2.0)
       opentui-ember:
         specifier: ^0.2.0
