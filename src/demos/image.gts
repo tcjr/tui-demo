@@ -14,6 +14,7 @@ import {
   B,
   Box,
   Image,
+  ScrollBox,
   Span,
   Text,
   on,
@@ -29,6 +30,12 @@ export interface ImageSample {
   source: URL;
 }
 
+export interface ImageSize {
+  label: string;
+  width: number;
+  height: number;
+}
+
 export const IMAGE_SAMPLES: readonly ImageSample[] = [
   {
     name: 'Campfire',
@@ -40,6 +47,13 @@ export const IMAGE_SAMPLES: readonly ImageSample[] = [
     filename: 'sunset.jpg',
     source: new URL('../assets/sunset.jpg', import.meta.url),
   },
+];
+
+export const IMAGE_SIZES: readonly ImageSize[] = [
+  { label: 'Thumbnail', width: 12, height: 4 },
+  { label: 'Small', width: 22, height: 8 },
+  { label: 'Medium', width: 34, height: 12 },
+  { label: 'Large', width: 60, height: 20 },
 ];
 
 export const IMAGE_FITS: readonly ImageFit[] = ['fit', 'cover', 'fill'];
@@ -58,6 +72,7 @@ export default class ImageDemo extends Component {
   @tracked imageInfo: ImageInfo | null = null;
   @tracked loadError: string | null = null;
 
+  sizes = IMAGE_SIZES;
   renderer = useRenderer(this);
 
   constructor(owner: Owner, args: object) {
@@ -98,6 +113,9 @@ export default class ImageDemo extends Component {
     }
     return 'Loading…';
   }
+
+  boxWidth = (size: ImageSize): number => size.width + 2;
+  boxHeight = (size: ImageSize): number => size.height + 2;
 
   handleLoad = (image: NativeImage) => {
     this.imageInfo = image.info();
@@ -158,30 +176,48 @@ export default class ImageDemo extends Component {
           <Span @fg="#38bdf8">f</Span>
           fit ({{this.fit}}) ·
           <Span @fg="#38bdf8">p</Span>
-          protocol ({{this.protocolLabel}})
+          protocol ({{this.protocolLabel}}) ·
+          <Span @fg="#38bdf8">↑↓</Span>
+          scroll
         </Text>
       </Box>
 
-      <Box @flexGrow={{1}} @flexShrink={{1}} @minHeight={{0}} @padding={{1}}>
+      <ScrollBox @focused={{true}} @flexGrow={{1}}>
         <Box
-          @border={{true}}
-          @borderStyle="rounded"
-          @borderColor="#475569"
-          @title={{this.sample.filename}}
+          @flexDirection="row"
+          @flexWrap="wrap"
+          @alignItems="flex-end"
+          @padding={{1}}
+          @gap={{1}}
           @width="100%"
-          @height="100%"
         >
-          <Image
-            @source={{this.sample.source}}
-            @fit={{this.fit}}
-            @protocol={{this.protocol}}
-            @width="100%"
-            @height="100%"
-            {{on "load" this.handleLoad}}
-            {{on "error" this.handleError}}
-          />
+          {{#each this.sizes as |size|}}
+            <Box @flexDirection="column" @flexShrink={{0}}>
+              <Text @fg="#94a3b8">
+                <B>{{size.label}}</B>
+                <Span @fg="#64748b"> {{size.width}}×{{size.height}}</Span>
+              </Text>
+              <Box
+                @border={{true}}
+                @borderStyle="rounded"
+                @borderColor="#475569"
+                @width={{this.boxWidth size}}
+                @height={{this.boxHeight size}}
+              >
+                <Image
+                  @source={{this.sample.source}}
+                  @fit={{this.fit}}
+                  @protocol={{this.protocol}}
+                  @width="100%"
+                  @height="100%"
+                  {{on "load" this.handleLoad}}
+                  {{on "error" this.handleError}}
+                />
+              </Box>
+            </Box>
+          {{/each}}
         </Box>
-      </Box>
+      </ScrollBox>
     </Box>
   </template>
 }

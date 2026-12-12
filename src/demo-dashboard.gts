@@ -54,7 +54,7 @@ export const DEMOS: readonly DemoEntry[] = [
     id: 'image',
     name: 'Image',
     description:
-      'Renders bundled PNG and JPEG images with OpenTUI <Image>, fit modes, and terminal graphics protocols.',
+      'Renders bundled PNG and JPEG images at multiple sizes with OpenTUI <Image>, fit modes, and graphics protocols.',
     component: ImageDemo,
   },
   {
