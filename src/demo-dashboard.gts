@@ -16,6 +16,7 @@ import SelectList from './components/select-list.gts';
 import ColorPickerDemo from './demos/color-picker.gts';
 import CounterDemo from './demos/counter.gts';
 import GradientDemo from './demos/gradients.gts';
+import ImageDemo from './demos/image.gts';
 import MinesweeperDemo from './demos/minesweeper.gts';
 import PomodoroDemo from './demos/pomodoro.gts';
 import QrDemo from './demos/qr.gts';
@@ -48,6 +49,13 @@ export const DEMOS: readonly DemoEntry[] = [
     description:
       '2D animated gradients via OpenTUI framebuffer post-processing across ASCII art, borders, text, and spinners.',
     component: GradientDemo,
+  },
+  {
+    id: 'image',
+    name: 'Image',
+    description:
+      'Renders bundled PNG and JPEG images with OpenTUI <Image>, fit modes, and terminal graphics protocols.',
+    component: ImageDemo,
   },
   {
     id: 'minesweeper',
